@@ -32,10 +32,11 @@ export default function InstagramSection() {
             Bizi Takip Edin <FontAwesomeIcon icon={faArrowRight} />
           </Link>
         </div>
-        <div className="insta-grid" aria-label="Sarıyer Life Instagram gönderileri">
+        {/* Instagram 8 sütun: Bootstrap row + tamamlayıcı .insta-8 (mobil 2 / tablet 4 / masaüstü 8) */}
+        <div className="row g-2 insta-8" aria-label="Sarıyer Life Instagram gönderileri">
           {instagramItems.map((item) => (
+            <div key={item.id}>
             <Link
-              key={item.id}
               className="ig"
               href="https://www.instagram.com/sariyerlife_/"
               target="_blank"
@@ -47,7 +48,7 @@ export default function InstagramSection() {
                 src={item.image}
                 alt={item.label}
                 fill
-                sizes="(max-width: 700px) 25vw, 12vw"
+                sizes="(max-width: 575px) 50vw, (max-width: 991px) 25vw, 12vw"
                 style={{ objectFit: "cover" }}
                 loading="lazy"
               />
@@ -55,6 +56,7 @@ export default function InstagramSection() {
                 <FontAwesomeIcon icon={faHeartSolid} /> {item.caption}
               </span>
             </Link>
+            </div>
           ))}
         </div>
         <div className="insta-bottom">

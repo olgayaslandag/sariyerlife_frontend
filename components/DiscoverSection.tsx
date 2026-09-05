@@ -6,14 +6,14 @@ import { exploreItems } from "@/data/content";
 export default function DiscoverSection() {
   return (
     <section className="discover" id="discover">
-      <div className="container discover-inner">
-        <div className="discover-copy">
+      {/* Bootstrap grid: metin + kartlar */}
+      <div className="container">
+        <div className="row align-items-center g-4">
+        <div className="col-12 col-lg-3">
           <span className="eyebrow">
             KEŞFET <FontAwesomeIcon icon={faArrowRight} />
           </span>
-          <h2>
-            <Link href="#places">Sarıyer’i Keşfet</Link>
-          </h2>
+          <h2>Sarıyer’i Keşfet</h2>
           <p>
             Boğaz’ın eşsiz manzaraları, tarihi dokusu, doğal güzellikleri ve
             benzersiz yaşam kültürüyle Sarıyer’i keşfedin.
@@ -22,10 +22,11 @@ export default function DiscoverSection() {
             Tüm Rehberi Gör&nbsp; <FontAwesomeIcon icon={faArrowRight} />
           </Link>
         </div>
-        <div className="explore-grid">
+        <div className="col-12 col-lg-9">
+        <div className="row row-cols-2 row-cols-md-3 row-cols-lg-5 g-2">
           {exploreItems.map((item, i) => (
+            <div className="col" key={item.id}>
             <Link
-              key={item.id}
               href={item.href}
               className={`explore e${i + 1}`}
               style={{
@@ -34,7 +35,10 @@ export default function DiscoverSection() {
             >
               {item.label}
             </Link>
+            </div>
           ))}
+        </div>
+        </div>
         </div>
       </div>
     </section>

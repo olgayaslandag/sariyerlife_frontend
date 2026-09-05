@@ -14,7 +14,9 @@ export default function EventsSection() {
           linkLabel="Tüm Etkinlikler"
           linkHref="#events"
         />
-        <div className="event-layout">
+        {/* Bootstrap grid: liste (4) + öne çıkan (8) */}
+        <div className="row g-4 align-items-start">
+          <div className="col-12 col-lg-4">
           <div className="event-list">
             {eventItems.map((ev) => (
               <div className="event" key={ev.id}>
@@ -34,15 +36,16 @@ export default function EventsSection() {
               </div>
             ))}
           </div>
-          <div className="featured">
+          </div>
+          <div className="col-12 col-lg-8">
+          <div className="featured h-100">
             <span className="eyebrow light">ÖNE ÇIKAN ETKİNLİK</span>
-            <h2>
-              <Link href="#events">Boğaz’da Müzik Akşamı</Link>
-            </h2>
+            <h2>Boğaz’da Müzik Akşamı</h2>
             <p>Sarıyer’in eşsiz atmosferinde müzik dolu bir akşam sizleri bekliyor.</p>
             <Link className="btn btn-sm btn-primary" href="#events">
               Detaylar&nbsp; <FontAwesomeIcon icon={faArrowRight} />
             </Link>
+          </div>
           </div>
         </div>
       </div>

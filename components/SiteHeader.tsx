@@ -29,7 +29,7 @@ export default function SiteHeader() {
       <div className="container nav-wrap">
         <Link className="brand brand-logo" href="#top" aria-label="Sarıyer Life ana sayfa">
           <Image
-            src="/img/logo-main.png"
+            src="/images/logo-main.png"
             alt="Sarıyer Life - Hayatın İçinden Sarıyer"
             width={215}
             height={31}

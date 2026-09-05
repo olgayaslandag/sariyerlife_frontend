@@ -16,9 +16,11 @@ export default function NewsSection() {
           linkLabel="Tüm Haberler"
           linkHref="#news"
         />
-        <div className="news-grid">
+        {/* Bootstrap grid: mobil 1, tablet 2, masaüstü 4 sütun */}
+        <div className="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3">
           {newsItems.map((item) => (
-            <article className="news-card" key={item.id}>
+            <div className="col" key={item.id}>
+            <article className="news-card h-100">
               <Link href={item.href} aria-label={item.title}>
                 <div className="thumb" style={{ position: "relative" }}>
                   <Image
@@ -43,6 +45,7 @@ export default function NewsSection() {
                 </span>
               </div>
             </article>
+            </div>
           ))}
         </div>
       </div>

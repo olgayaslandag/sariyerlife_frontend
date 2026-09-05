@@ -11,10 +11,12 @@ import {
 export default function SiteFooter() {
   return (
     <footer id="about">
-      <div className="container footer-grid">
-        <div className="footer-brand footer-logo">
+      {/* Bootstrap grid: 4 + 2 + 2 + 4 = 12 */}
+      <div className="container">
+        <div className="footer-grid row g-4 pb-5">
+        <div className="col-12 col-lg-4 footer-brand footer-logo">
           <Image
-            src="/img/logo-main.png"
+            src="/images/logo-main.png"
             alt="Sarıyer Life - Hayatın İçinden Sarıyer"
             width={200}
             height={28}
@@ -26,27 +28,27 @@ export default function SiteFooter() {
             haberleri sizin için derliyoruz.
           </p>
         </div>
-        <div>
+        <div className="col-6 col-lg-2">
           <h4>Hızlı Erişim</h4>
           <Link href="#top">Ana Sayfa</Link>
           <Link href="#news">Haberler</Link>
           <Link href="#discover">Sarıyer’i Keşfet</Link>
           <Link href="#events">Etkinlikler</Link>
         </div>
-        <div>
+        <div className="col-6 col-lg-2">
           <h4>Sarıyer Life</h4>
           <Link href="#about">Hakkımızda</Link>
           <Link href="#contact">İletişim</Link>
           <Link href="#about">Gizlilik Politikası</Link>
           <Link href="#about">Kullanım Şartları</Link>
         </div>
-        <div className="col-12 col-sm text-end" id="contact">
+        <div className="col-12 col-lg-4 text-lg-end" id="contact">
           <h4 className="h6">İletişim</h4>
           <ul className="list-unstyled">
             <li>Burak Akay</li>
             <li>Iletisim@sariyerlife.com</li>
           </ul>
-          <div className="socials" aria-label="Sosyal medya">
+          <div className="socials justify-content-lg-end" aria-label="Sosyal medya">
             <Link href="#about" aria-label="Instagram">
               <FontAwesomeIcon icon={faInstagram} />
             </Link>
@@ -60,6 +62,7 @@ export default function SiteFooter() {
               <FontAwesomeIcon icon={faXTwitter} />
             </Link>
           </div>
+        </div>
         </div>
       </div>
       <div className="container copyright">

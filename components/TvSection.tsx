@@ -7,8 +7,10 @@ import { videoItems } from "@/data/content";
 export default function TvSection() {
   return (
     <section className="tv" id="tv">
-      <div className="container tv-layout">
-        <div className="tv-copy">
+      {/* Bootstrap grid: metin (3) + videolar (9) */}
+      <div className="container">
+        <div className="row g-4">
+        <div className="col-12 col-lg-3">
           <h2>Sarıyer Life TV</h2>
           <p>
             Sarıyer Life TV ile ilçenin en güzel yanlarını ekranlara taşıyoruz.
@@ -16,7 +18,7 @@ export default function TvSection() {
             güzellikler…
           </p>
           <Link
-            className="btn btn-sm btn-dark"
+            className="btn btn-sm btn-dark mt-3"
             href="https://www.youtube.com/channel/UC5zlecmAVu4JLfCtF0wre3Q/videos"
             target="_blank"
             rel="noopener"
@@ -24,11 +26,12 @@ export default function TvSection() {
             Tüm Videolar&nbsp; <FontAwesomeIcon icon={faArrowRight} />
           </Link>
         </div>
-        <div className="video-grid">
+        <div className="col-12 col-lg-9">
+        <div className="row row-cols-2 row-cols-sm-3 row-cols-lg-5 g-2">
           {videoItems.map((video) => (
+            <div className="col" key={video.id}>
             <div
               className="video"
-              key={video.id}
               style={{ position: "relative" }}
             >
               <Image
@@ -49,7 +52,10 @@ export default function TvSection() {
                 <FontAwesomeIcon icon={faPlay} />
               </Link>
             </div>
+            </div>
           ))}
+        </div>
+        </div>
         </div>
       </div>
     </section>

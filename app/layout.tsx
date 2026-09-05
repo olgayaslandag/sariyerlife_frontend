@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { Asap } from "next/font/google";
 import { config } from "@fortawesome/fontawesome-svg-core";
 import "@fortawesome/fontawesome-svg-core/styles.css";
+// Bootstrap CDN'den gelir (sürüm tek yerden değişsin diye); tema override'ları için globals.css sonra yüklenir.
 import "./globals.css";
 import UtilityBar from "@/components/UtilityBar";
 import SiteHeader from "@/components/SiteHeader";
@@ -45,6 +47,14 @@ export default function RootLayout({
 }) {
   return (
     <html lang="tr">
+      <head>
+        <link
+          rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+          crossOrigin="anonymous"
+        />
+      </head>
       <body className={asap.className}>
         <UtilityBar />
         <SiteHeader />
@@ -65,6 +75,12 @@ export default function RootLayout({
               ],
             }),
           }}
+        />
+        <Script
+          src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+          crossOrigin="anonymous"
+          strategy="afterInteractive"
         />
       </body>
     </html>

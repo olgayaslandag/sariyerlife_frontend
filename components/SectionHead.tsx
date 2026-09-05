@@ -13,12 +13,10 @@ export default function SectionHead({ title, subtitle, linkLabel, linkHref }: Pr
   return (
     <div className="section-head">
       <div>
-        <h2>
-          <Link href={linkHref}>{title}</Link>
-        </h2>
+        <h2>{title}</h2>
         <p>{subtitle}</p>
       </div>
-      <Link href={linkHref}>
+      <Link className="section-more" href={linkHref}>
         {linkLabel}&nbsp; <FontAwesomeIcon icon={faArrowRight} />
       </Link>
     </div>

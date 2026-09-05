@@ -66,9 +66,11 @@ export default function PlacesSection() {
             </button>
           ))}
         </div>
-        <div className="place-grid">
+        {/* Bootstrap grid: mobil 1, tablet 2, masaüstü 4 sütun */}
+        <div className="place-grid row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3">
           {filtered.map((place) => (
-            <article key={place.id}>
+            <div className="col" key={place.id}>
+            <article className="h-100">
               <Link href="#places" aria-label={place.name}>
                 <div className="place-img" style={{ position: "relative" }}>
                   <Image
@@ -92,6 +94,7 @@ export default function PlacesSection() {
                 <BookmarkButton />
               </small>
             </article>
+            </div>
           ))}
         </div>
         {filtered.length === 0 && (
