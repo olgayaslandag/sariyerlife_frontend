@@ -1,23 +1,22 @@
 import Link from "next/link";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faArrowRight, faLocationDot } from "@fortawesome/free-solid-svg-icons";
+import { ArrowRight, MapPin } from "lucide-react";
 import SectionHead from "./SectionHead";
 import { eventItems } from "@/data/content";
 
 export default function EventsSection() {
   return (
-    <section className="section events" id="events">
+    <section className="section events animate-on-scroll" id="events">
       <div className="container">
         <SectionHead
           title="Etkinlikler"
-          subtitle="Sarıyer’de neler var?"
+          subtitle="Sarıyer'de neler var?"
           linkLabel="Tüm Etkinlikler"
           linkHref="#events"
         />
         {/* Bootstrap grid: liste (4) + öne çıkan (8) */}
-        <div className="row g-4 align-items-start">
-          <div className="col-12 col-lg-4">
-          <div className="event-list">
+        <div className="row g-4 align-items-start animate-pair">
+          <div className="col-12 col-lg-4 animate-slide-left">
+          <div className="event-list animate-stagger">
             {eventItems.map((ev) => (
               <div className="event" key={ev.id}>
                 <time dateTime={ev.datetime}>
@@ -30,20 +29,20 @@ export default function EventsSection() {
                     <Link href="#events">{ev.title}</Link>
                   </h3>
                   <p>
-                    <FontAwesomeIcon icon={faLocationDot} /> {ev.location}
+                     <MapPin size={16} aria-hidden="true" /> {ev.location}
                   </p>
                 </div>
               </div>
             ))}
           </div>
           </div>
-          <div className="col-12 col-lg-8">
+          <div className="col-12 col-lg-8 animate-slide-right">
           <div className="featured h-100">
             <span className="eyebrow light">ÖNE ÇIKAN ETKİNLİK</span>
-            <h2>Boğaz’da Müzik Akşamı</h2>
-            <p>Sarıyer’in eşsiz atmosferinde müzik dolu bir akşam sizleri bekliyor.</p>
+            <h2>Boğaz'da Müzik Akşamı</h2>
+            <p>Sarıyer'in eşsiz atmosferinde müzik dolu bir akşam sizleri bekliyor.</p>
             <Link className="btn btn-sm btn-primary" href="#events">
-              Detaylar&nbsp; <FontAwesomeIcon icon={faArrowRight} />
+               Detaylar&nbsp; <ArrowRight size={16} aria-hidden="true" />
             </Link>
           </div>
           </div>

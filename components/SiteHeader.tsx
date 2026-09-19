@@ -3,12 +3,7 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import {
-  faBars,
-  faChevronDown,
-  faMagnifyingGlass,
-} from "@fortawesome/free-solid-svg-icons";
+import { Menu, ChevronDown, Search } from "lucide-react";
 import { navLinks } from "@/data/content";
 
 export default function SiteHeader() {
@@ -44,7 +39,7 @@ export default function SiteHeader() {
           aria-controls="main-navigation"
           onClick={() => setOpen((v) => !v)}
         >
-          <FontAwesomeIcon icon={faBars} />
+          <Menu size={22} aria-hidden="true" />
         </button>
         <nav
           id="main-navigation"
@@ -60,16 +55,13 @@ export default function SiteHeader() {
             >
               {link.label}
               {link.hasDropdown && (
-                <FontAwesomeIcon
-                  icon={faChevronDown}
-                  className="dropdown-chevron"
-                />
+                <ChevronDown size={14} aria-hidden="true" />
               )}
             </Link>
           ))}
         </nav>
         <Link className="nav-search" href="#search" aria-label="Arama">
-          <FontAwesomeIcon icon={faMagnifyingGlass} />
+          <Search size={20} aria-hidden="true" />
         </Link>
       </div>
     </header>

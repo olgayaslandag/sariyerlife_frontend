@@ -436,6 +436,9 @@ a.section-more:hover {
   color: #5a6b73;
   font-size: 13px;
   padding: 0 12px 12px;
+  margin-top: auto;
+  display: flex;
+  justify-content: space-between;
 }
 
 .bookmark {
@@ -444,10 +447,16 @@ a.section-more:hover {
   font-size: 16px;
   color: var(--navy);
   cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  line-height: 1;
+  width: 24px;
+  height: 24px;
 }
 
 .news-card .bookmark {
-  display: none;
 }
 
 .discover,
@@ -981,7 +990,8 @@ a.section-more:hover {
 
 .dropdown-chevron {
   margin-left: 4px;
-  font-size: 12px;
+  display: inline-flex;
+  vertical-align: middle;
 }
 
 footer {
@@ -1062,9 +1072,16 @@ footer::before {
   border-radius: 50%;
   width: 22px;
   height: 22px;
-  text-align: center;
-  padding-top: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
   color: var(--navy);
+}
+
+.socials a svg {
+  width: 14px;
+  height: 14px;
 }
 
 .copyright {

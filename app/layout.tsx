@@ -1,15 +1,11 @@
 import type { Metadata } from "next";
 import Script from "next/script";
 import { Asap } from "next/font/google";
-import { config } from "@fortawesome/fontawesome-svg-core";
-import "@fortawesome/fontawesome-svg-core/styles.css";
-// Bootstrap CDN'den gelir (sürüm tek yerden değişsin diye); tema override'ları için globals.css sonra yüklenir.
 import "./globals.css";
 import UtilityBar from "@/components/UtilityBar";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
-
-config.autoAddCss = false;
+import ScrollToTop from "@/components/ScrollToTop";
 
 const asap = Asap({
   subsets: ["latin", "latin-ext"],
@@ -56,6 +52,7 @@ export default function RootLayout({
         />
       </head>
       <body className={asap.className}>
+        <ScrollToTop />
         <UtilityBar />
         <SiteHeader />
         {children}
@@ -82,6 +79,7 @@ export default function RootLayout({
           crossOrigin="anonymous"
           strategy="afterInteractive"
         />
+        <Script src="/script.js" strategy="afterInteractive" />
       </body>
     </html>
   );

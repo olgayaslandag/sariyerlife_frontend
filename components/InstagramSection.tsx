@@ -1,39 +1,35 @@
 import Image from "next/image";
 import Link from "next/link";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faArrowRight, faCamera } from "@fortawesome/free-solid-svg-icons";
-import { faInstagram } from "@fortawesome/free-brands-svg-icons";
+import { ArrowRight, Camera, Heart } from "lucide-react";
+import { InstagramIcon } from "./BrandIcons";
 import { instagramItems } from "@/data/content";
-
-// Not: faHeart free-solid'te de var; brand import çakışmasın diye solid kullanıyoruz.
-import { faHeart as faHeartSolid } from "@fortawesome/free-solid-svg-icons";
 
 export default function InstagramSection() {
   return (
-    <section className="instagram" id="instagram">
+    <section className="instagram animate-on-scroll" id="instagram">
       <div className="container">
-        <div className="insta-heading">
-          <div className="insta-profile">
-            <span className="insta-avatar">
-              <FontAwesomeIcon icon={faInstagram} />
-            </span>
+        <div className="insta-heading animate-pair">
+          <div className="insta-profile animate-slide-left">
+             <span className="insta-avatar">
+               <InstagramIcon size={22} />
+             </span>
             <div>
-              <span className="eyebrow">INSTAGRAM&apos;DA BİZ</span>
+              <span className="eyebrow">INSTAGRAM'DA BİZ</span>
               <h2>@sariyerlife_</h2>
-              <p>Sarıyer’den hayatın içinden kareler</p>
+              <p>Sarıyer'den hayatın içinden kareler</p>
             </div>
           </div>
           <Link
-            className="insta-follow"
+            className="insta-follow animate-slide-right"
             href="https://www.instagram.com/sariyerlife_/"
             target="_blank"
             rel="noopener"
           >
-            Bizi Takip Edin <FontAwesomeIcon icon={faArrowRight} />
+             Bizi Takip Edin <ArrowRight size={16} aria-hidden="true" />
           </Link>
         </div>
         {/* Instagram 8 sütun: Bootstrap row + tamamlayıcı .insta-8 (mobil 2 / tablet 4 / masaüstü 8) */}
-        <div className="row g-2 insta-8" aria-label="Sarıyer Life Instagram gönderileri">
+        <div className="row g-2 insta-8 animate-stagger" aria-label="Sarıyer Life Instagram gönderileri">
           {instagramItems.map((item) => (
             <div key={item.id}>
             <Link
@@ -53,15 +49,15 @@ export default function InstagramSection() {
                 loading="lazy"
               />
               <span className="ig-overlay">
-                <FontAwesomeIcon icon={faHeartSolid} /> {item.caption}
+                 <Heart size={14} aria-hidden="true" /> {item.caption}
               </span>
             </Link>
             </div>
           ))}
         </div>
-        <div className="insta-bottom">
+        <div className="insta-bottom animate-fade">
           <span>
-            <FontAwesomeIcon icon={faCamera} /> Yeni hikâyeler ve günlük keşifler
+            <Camera size={16} aria-hidden="true" /> Yeni hikâyeler ve günlük keşifler
           </span>
         </div>
       </div>

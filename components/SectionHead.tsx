@@ -1,6 +1,5 @@
 import Link from "next/link";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faArrowRight } from "@fortawesome/free-solid-svg-icons";
+import { ArrowRight } from "lucide-react";
 
 interface Props {
   title: string;
@@ -17,7 +16,7 @@ export default function SectionHead({ title, subtitle, linkLabel, linkHref }: Pr
         <p>{subtitle}</p>
       </div>
       <Link className="section-more" href={linkHref}>
-        {linkLabel}&nbsp; <FontAwesomeIcon icon={faArrowRight} />
+         {linkLabel}&nbsp; <ArrowRight size={16} aria-hidden="true" />
       </Link>
     </div>
   );

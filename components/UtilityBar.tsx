@@ -1,10 +1,5 @@
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import {
-  faFacebookF,
-  faInstagram,
-  faYoutube,
-} from "@fortawesome/free-brands-svg-icons";
-import { faSun } from "@fortawesome/free-solid-svg-icons";
+import { InstagramIcon, FacebookIcon, YoutubeIcon } from "./BrandIcons";
+import { Sun } from "lucide-react";
 
 function formatTurkishDate(date: Date): string {
   try {
@@ -15,33 +10,33 @@ function formatTurkishDate(date: Date): string {
       weekday: "long",
     }).format(date);
   } catch {
-    return "3 Eylül 2026, Çarşamba";
+    return "3 Eylül 2026, Cumartesi";
   }
 }
 
 export default function UtilityBar() {
   const today = formatTurkishDate(new Date());
   return (
-    <div className="utility">
-      <div className="container utility-inner">
-        <span>
-          <FontAwesomeIcon icon={faSun} /> &nbsp;24°C
-        </span>
-        <span>Sarıyer, İstanbul</span>
-        <span>{today}</span>
-        <div className="utility-right">
+    <div className="utility animate-slide-down" role="region" aria-label="Site üst bilgisi">
+      <div className="container utility-inner animate-pair">
+        <div className="utility-left animate-slide-left" aria-hidden="true">
+          <Sun size={14} className="utility-icon" aria-hidden="true" /> 24°C
+        </div>
+        <span className="utility-location animate-slide-left">Sarıyer, İstanbul</span>
+        <time className="utility-date animate-slide-left" dateTime={new Date().toISOString()}>{today}</time>
+        <nav className="utility-right animate-slide-right" aria-label="Hızlı bağlantılar">
           <a href="#about">Hakkımızda</a>
           <a href="#contact">İletişim</a>
-          <a href="#about" aria-label="Instagram">
-            <FontAwesomeIcon icon={faInstagram} />
+          <a href="https://instagram.com/sariyerlife_" target="_blank" rel="noopener" aria-label="Instagram">
+            <InstagramIcon size={16} />
           </a>
-          <a href="#about" aria-label="Facebook">
-            <FontAwesomeIcon icon={faFacebookF} />
+          <a href="https://facebook.com/sariyerlife" target="_blank" rel="noopener" aria-label="Facebook">
+            <FacebookIcon size={16} />
           </a>
-          <a href="#about" aria-label="YouTube">
-            <FontAwesomeIcon icon={faYoutube} />
+          <a href="https://youtube.com/@sariyerlife" target="_blank" rel="noopener" aria-label="YouTube">
+            <YoutubeIcon size={16} />
           </a>
-        </div>
+        </nav>
       </div>
     </div>
   );

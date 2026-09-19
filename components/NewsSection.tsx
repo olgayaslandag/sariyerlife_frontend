@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faClock } from "@fortawesome/free-solid-svg-icons";
+import { Clock } from "lucide-react";
 import SectionHead from "./SectionHead";
 import BookmarkButton from "./BookmarkButton";
 import { newsItems } from "@/data/content";
@@ -39,10 +38,10 @@ export default function NewsSection() {
               </h3>
               <p>{item.excerpt}</p>
               <div className="meta">
-                <FontAwesomeIcon icon={faClock} /> &nbsp;{item.time}
-                <span style={{ float: "right" }}>
-                  <BookmarkButton />
+                <span style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}>
+                  <Clock size={14} aria-hidden="true" /> {item.time}
                 </span>
+                <BookmarkButton />
               </div>
             </article>
             </div>

@@ -3,32 +3,20 @@
 import { useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import {
-  faArrowRight,
-  faBagShopping,
-  faBorderAll,
-  faImage,
-  faLocationDot,
-  faMartiniGlass,
-  faMugHot,
-  faMugSaucer,
-  faUsers,
-  faUtensils,
-} from "@fortawesome/free-solid-svg-icons";
+import { ArrowRight, ShoppingBag, LayoutGrid, Image as ImageIcon, MapPin, GlassWater, Coffee, Users, UtensilsCrossed } from "lucide-react";
 import SectionHead from "./SectionHead";
 import BookmarkButton from "./BookmarkButton";
 import { placeFilters, placeItems } from "@/data/content";
 
 const filterIcons = [
-  faBorderAll,
-  faUtensils,
-  faMugHot,
-  faMugSaucer,
-  faImage,
-  faMartiniGlass,
-  faUsers,
-  faBagShopping,
+  LayoutGrid,
+  UtensilsCrossed,
+  Coffee,
+  Coffee,
+  ImageIcon,
+  GlassWater,
+  Users,
+  ShoppingBag,
 ];
 
 export default function PlacesSection() {
@@ -43,10 +31,10 @@ export default function PlacesSection() {
   }, [active]);
 
   return (
-    <section className="places" id="places">
+    <section className="places animate-on-scroll" id="places">
       <div className="container">
         <SectionHead
-          title="Sarıyer’de Nereye Gidilir?"
+          title="Sarıyer'de Nereye Gidilir?"
           subtitle="Lezzet durakları, manzaralı mekanlar ve daha fazlası..."
           linkLabel="Tüm Mekanlar"
           linkHref="#places"
@@ -61,13 +49,16 @@ export default function PlacesSection() {
               className={active === label ? "selected" : undefined}
               onClick={() => setActive(label)}
             >
-              <FontAwesomeIcon icon={filterIcons[i % filterIcons.length]} />
+               {filterIcons[i % filterIcons.length] && (() => {
+                 const Icon = filterIcons[i % filterIcons.length];
+                 return <Icon size={16} aria-hidden="true" />;
+               })()}
               &nbsp; {label}
             </button>
           ))}
         </div>
         {/* Bootstrap grid: mobil 1, tablet 2, masaüstü 4 sütun */}
-        <div className="place-grid row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3">
+        <div className="place-grid row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3 animate-stagger">
           {filtered.map((place) => (
             <div className="col" key={place.id}>
             <article className="h-100">
@@ -89,7 +80,7 @@ export default function PlacesSection() {
               <span>{place.category}</span>
               <small>
                 <span className="location-text">
-                  <FontAwesomeIcon icon={faLocationDot} /> {place.district}
+                   <MapPin size={14} aria-hidden="true" /> {place.district}
                 </span>
                 <BookmarkButton />
               </small>
@@ -105,7 +96,7 @@ export default function PlacesSection() {
               className="btn btn-sm btn-dark"
               onClick={() => setActive("Tümü")}
             >
-              Tümünü göster <FontAwesomeIcon icon={faArrowRight} />
+               Tümünü göster <ArrowRight size={16} aria-hidden="true" />
             </button>
           </p>
         )}

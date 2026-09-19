@@ -1,9 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faBookmark as faBookmarkSolid } from "@fortawesome/free-solid-svg-icons";
-import { faBookmark as faBookmarkRegular } from "@fortawesome/free-regular-svg-icons";
+import { Bookmark } from "lucide-react";
 
 export default function BookmarkButton({ label = "Yer imi" }: { label?: string }) {
   const [saved, setSaved] = useState(false);
@@ -15,7 +13,7 @@ export default function BookmarkButton({ label = "Yer imi" }: { label?: string }
       aria-pressed={saved}
       onClick={() => setSaved((v) => !v)}
     >
-      <FontAwesomeIcon icon={saved ? faBookmarkSolid : faBookmarkRegular} />
+      <Bookmark size={18} fill={saved ? "currentColor" : "none"} aria-hidden="true" />
     </button>
   );
 }

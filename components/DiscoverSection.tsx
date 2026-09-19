@@ -1,29 +1,28 @@
 import Link from "next/link";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faArrowRight } from "@fortawesome/free-solid-svg-icons";
+import { ArrowRight } from "lucide-react";
 import { exploreItems } from "@/data/content";
 
 export default function DiscoverSection() {
   return (
-    <section className="discover" id="discover">
+    <section className="discover animate-on-scroll" id="discover">
       {/* Bootstrap grid: metin + kartlar */}
       <div className="container">
-        <div className="row align-items-center g-4">
-        <div className="col-12 col-lg-3">
+        <div className="row align-items-center g-4 animate-pair">
+        <div className="col-12 col-lg-3 animate-slide-left">
           <span className="eyebrow">
-            KEŞFET <FontAwesomeIcon icon={faArrowRight} />
+             KEŞFET <ArrowRight size={16} aria-hidden="true" />
           </span>
-          <h2>Sarıyer’i Keşfet</h2>
+          <h2>Sarıyer'i Keşfet</h2>
           <p>
-            Boğaz’ın eşsiz manzaraları, tarihi dokusu, doğal güzellikleri ve
-            benzersiz yaşam kültürüyle Sarıyer’i keşfedin.
+            Boğaz'ın eşsiz manzaraları, tarihi dokusu, doğal güzellikleri ve
+            benzersiz yaşam kültürüyle Sarıyer'i keşfedin.
           </p>
           <Link className="btn btn-sm btn-dark" href="#places">
-            Tüm Rehberi Gör&nbsp; <FontAwesomeIcon icon={faArrowRight} />
+             Tüm Rehberi Gör&nbsp; <ArrowRight size={16} aria-hidden="true" />
           </Link>
         </div>
-        <div className="col-12 col-lg-9">
-        <div className="row row-cols-2 row-cols-md-3 row-cols-lg-5 g-2">
+        <div className="col-12 col-lg-9 animate-slide-right">
+        <div className="row row-cols-2 row-cols-md-3 row-cols-lg-5 g-2 animate-stagger">
           {exploreItems.map((item, i) => (
             <div className="col" key={item.id}>
             <Link

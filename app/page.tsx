@@ -3,6 +3,7 @@ import NewsSection from "@/components/NewsSection";
 import DiscoverSection from "@/components/DiscoverSection";
 import EventsSection from "@/components/EventsSection";
 import PlacesSection from "@/components/PlacesSection";
+import PharmacySection from "@/components/PharmacySection";
 import TvSection from "@/components/TvSection";
 import InstagramSection from "@/components/InstagramSection";
 
@@ -14,8 +15,9 @@ export default function HomePage() {
       <DiscoverSection />
       <EventsSection />
       <PlacesSection />
-      <TvSection />
+      <PharmacySection />
       <InstagramSection />
+      <TvSection />
     </main>
   );
 }

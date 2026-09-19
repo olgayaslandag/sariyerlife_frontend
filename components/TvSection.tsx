@@ -1,20 +1,19 @@
 import Image from "next/image";
 import Link from "next/link";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faArrowRight, faPlay } from "@fortawesome/free-solid-svg-icons";
+import { ArrowRight, Play } from "lucide-react";
 import { videoItems } from "@/data/content";
 
 export default function TvSection() {
   return (
-    <section className="tv" id="tv">
+    <section className="tv animate-on-scroll" id="tv">
       {/* Bootstrap grid: metin (3) + videolar (9) */}
       <div className="container">
-        <div className="row g-4">
-        <div className="col-12 col-lg-3">
+        <div className="row g-4 animate-pair">
+        <div className="col-12 col-lg-3 animate-slide-left">
           <h2>Sarıyer Life TV</h2>
           <p>
             Sarıyer Life TV ile ilçenin en güzel yanlarını ekranlara taşıyoruz.
-            Boğaz’ın eşsiz manzaraları, tarihi mahalleler, parklar ve doğal
+            Boğaz'ın eşsiz manzaraları, tarihi mahalleler, parklar ve doğal
             güzellikler…
           </p>
           <Link
@@ -23,11 +22,11 @@ export default function TvSection() {
             target="_blank"
             rel="noopener"
           >
-            Tüm Videolar&nbsp; <FontAwesomeIcon icon={faArrowRight} />
+             Tüm Videolar&nbsp; <ArrowRight size={16} aria-hidden="true" />
           </Link>
         </div>
-        <div className="col-12 col-lg-9">
-        <div className="row row-cols-2 row-cols-sm-3 row-cols-lg-5 g-2">
+        <div className="col-12 col-lg-9 animate-slide-right">
+        <div className="row row-cols-2 row-cols-sm-3 row-cols-lg-5 g-2 animate-stagger">
           {videoItems.map((video) => (
             <div className="col" key={video.id}>
             <div
@@ -49,7 +48,7 @@ export default function TvSection() {
                 rel="noopener"
                 aria-label={video.label}
               >
-                <FontAwesomeIcon icon={faPlay} />
+                 <Play size={28} fill="currentColor" aria-hidden="true" />
               </Link>
             </div>
             </div>
