@@ -5,10 +5,17 @@
   --navy: #063b50;
   --ink: #10202c;
   --gold: #c98a3a;
-  --cream: #f7f6f1;
   --muted: #6f7c84;
   --line: #e3e6e7;
-  --primary: #145DA0;
+  --primary: #145da0;
+
+  --bg-soft: #135c9f0d;
+
+  --weather-bg: #e3f2fd;
+  --weather-text: #01579b;
+  --weather-icon: #ff9800;
+  --today-bg: #ffffff;
+  --forecast-bg: #f8f9fa;
 }
 
 * {
@@ -25,6 +32,95 @@ body {
   font-family: 'Asap Sharp', Arial, sans-serif;
   font-size: 16px;
   font-weight: 300;
+}
+
+.weather-strip {
+  background: var(--weather-bg);
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.today-card {
+  background: var(--today-bg);
+  border-radius: 10px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.today-icon {
+  font-size: 1.5rem;
+  color: var(--weather-icon);
+  margin-bottom: 1rem;
+}
+
+.today-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.today-day {
+  font-weight: 600;
+  color: var(--navy);
+  font-size: 1.1rem;
+}
+
+.today-temp {
+  font-size: 1.5rem;
+  font-weight: 700;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.today-condition {
+  font-weight: 500;
+  color: var(--muted);
+  margin-top: 0.5rem;
+}
+
+.today-details {
+  display: flex;
+  gap: 1rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.forecast-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-top: 1.5rem;
+  background: var(--forecast-bg);
+  border-radius: 10px;
+  padding: 1rem;
+}
+
+.forecast-item {
+  background: var(--today-bg);
+  border-radius: 8px;
+  padding: 1rem;
+  text-align: center;
+  min-height: 80px;
+}
+
+.forecast-day {
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 0.5rem;
+}
+
+.forecast-temp {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.forecast-condition {
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin-top: 0.5rem;
 }
 
 section {
@@ -131,7 +227,7 @@ a.section-more, a.section-more:hover { color: var(--navy); text-decoration: none
 .brand i,
 .footer-brand i {
   font-style: normal;
-  color: var(--gold);
+  color: var(--primary);
   font-weight: 400;
 }
 
@@ -172,7 +268,7 @@ nav b {
 }
 
 .hero {
-  height: 600px;
+  height: 720px;
   color: #fff;
   position: relative;
   overflow: hidden;
@@ -185,7 +281,7 @@ nav b {
   position: absolute;
   inset: 0;
   background: linear-gradient(90deg, rgba(0, 19, 27, 0.8), rgba(0, 25, 34, 0.15)),
-    url('https://images.unsplash.com/photo-1534270804882-6b5048b1c1fc?auto=format&fit=crop&w=1600&q=85') center/cover;
+    url('https://images.unsplash.com/photo-1534270804882-6b5048b1c1fc?auto=format&fit=crop&w=1600&q=85') top center/cover;
 }
 
 .hero-content {
@@ -194,7 +290,7 @@ nav b {
 }
 
 .eyebrow {
-  color: var(--gold);
+  color: var(--primary);
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 1px;
@@ -223,7 +319,7 @@ nav b {
 }
 
 .btn-gold {
-  background: var(--gold);
+  background: var(--primary);
   color: #fff;
 }
 
@@ -236,7 +332,7 @@ nav b {
   color: #fff;
   background: var(--primary);
   padding: 11px 16px;
-  border-radius: 2px;
+  border-radius: var(--radius-sm);
   box-shadow: 0 5px 12px #075cb82b;
 }
 
@@ -260,7 +356,7 @@ nav b {
   color: #fff;
   width: 30px;
   height: 30px;
-  border-radius: 50%;
+  border-radius: var(--radius-full);
   font-size: 24px;
   line-height: 20px;
 }
@@ -290,7 +386,7 @@ nav b {
 }
 
 .section {
-  background: #fff;
+  background: var(--bg-soft);
 }
 
 .section-head {
@@ -337,7 +433,7 @@ a.section-more:hover {
 /* Grid Bootstrap'ten gelir (.row / .row-cols-* / .g-*) — kartlar sadece görsellik */
 .news-card {
   border: 1px solid #eef0f2;
-  border-radius: 6px;
+  border-radius: var(--radius-md);
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
   overflow: hidden;
   background: #fff;
@@ -395,7 +491,7 @@ a.section-more:hover {
   position: absolute;
   top: 8px;
   left: 8px;
-  border-radius: 12px;
+  border-radius: var(--radius-xl);
   padding: 4px 9px;
   color: #fff;
   font-size: 12px;
@@ -403,7 +499,7 @@ a.section-more:hover {
 }
 
 .orange {
-  background: var(--gold);
+  background: var(--primary);
 }
 
 .blue {
@@ -461,7 +557,7 @@ a.section-more:hover {
 
 .discover,
 .places {
-  background: var(--cream);
+  background: var(--bg-soft);
 }
 
 /* .discover-inner / .discover-copy genişliği Bootstrap col ile gelir */
@@ -479,7 +575,7 @@ a.section-more:hover {
 /* .explore-grid layout Bootstrap row/row-cols ile gelir */
 .explore {
   height: 250px;
-  border-radius: 6px;
+  border-radius: var(--radius-md);
   background: center/cover;
   display: flex;
   align-items: end;
@@ -540,8 +636,8 @@ a.section-more:hover {
   flex-direction: column;
   align-items: center;
   min-width: 44px;
-  background: var(--cream);
-  border-radius: 6px;
+  background: var(--bg-soft);
+  border-radius: var(--radius-md);
   padding: 1.3rem;
 }
 
@@ -570,7 +666,7 @@ a.section-more:hover {
 }
 
 .orange-text {
-  color: var(--gold);
+  color: var(--primary);
 }
 
 .pink-text {
@@ -599,7 +695,7 @@ a.section-more:hover {
   background-position: center, center;
   color: #fff;
   padding: 7rem 2rem;
-  border-radius: 8px;
+  border-radius: var(--radius-lg);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -628,14 +724,22 @@ a.section-more:hover {
   display: flex;
   gap: 8px;
   margin-bottom: 14px;
-  overflow: auto;
+  overflow-x: auto;
+  overflow-y: hidden;
+  flex-wrap: nowrap;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.filters::-webkit-scrollbar {
+  display: none;
 }
 
 .filters button {
   border: 1px solid var(--line);
   background: #fff;
   padding: 6px 12px;
-  border-radius: 15px;
+  border-radius: var(--radius-pill);
   font-weight: 300;
   font-size: 0.9rem;
   color: var(--navy);
@@ -653,7 +757,7 @@ a.section-more:hover {
 .place-grid article {
   background-color: #FFF;
   border: 1px solid #eef0f2;
-  border-radius: 6px;
+  border-radius: var(--radius-md);
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
   overflow: hidden;
   padding: 0;
@@ -759,7 +863,7 @@ a.section-more:hover {
   flex: 1 1 0;
   min-width: 120px;
   height: 250px;
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
   overflow: hidden;
   background-size: cover;
   background-position: center;
@@ -824,7 +928,7 @@ a.section-more:hover {
   height: 58px;
   display: grid;
   place-items: center;
-  border-radius: 50%;
+  border-radius: var(--radius-full);
   color: #fff;
   font-size: 25px;
   background: linear-gradient(145deg, #f9ce34 0%, #ee2a7b 48%, #6228d7 100%);
@@ -872,7 +976,7 @@ a.section-more:hover {
   display: block;
   aspect-ratio: 1;
   background: var(--line);
-  border-radius: 5px;
+  border-radius: var(--radius-sm);
   background-size: cover;
   background-position: center;
   text-decoration: none;
@@ -1008,7 +1112,7 @@ footer::before {
   left: 0;
   width: 23%;
   height: 4px;
-  background: var(--gold);
+  background: var(--primary);
 }
 
 /* .footer-grid layout Bootstrap .row/.col ile gelir */
@@ -1069,7 +1173,7 @@ footer::before {
 
 .socials a {
   border: 1px solid var(--line);
-  border-radius: 50%;
+  border-radius: var(--radius-full);
   width: 22px;
   height: 22px;
   display: inline-flex;
@@ -1101,7 +1205,7 @@ form {
   padding: 5px;
   background: #fff;
   border: 1px solid var(--line);
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
 }
 
 form input {
@@ -1194,7 +1298,7 @@ footer form:focus-within {
   }
 
   .hero {
-    height: 450px;
+    height: 560px;
   }
 
   .hero-content {
@@ -1246,7 +1350,6 @@ footer form:focus-within {
   }
 
   .filters {
-    overflow: auto;
     justify-content: flex-start;
   }
 

@@ -1,5 +1,5 @@
-// Merkezi içerik katmanı — görseller ve başlıklar sariyerlife.com'dan alındı.
-// Tüm görseller telif sahibinden (sariyerlife.com) indirilip /public altında yerelleştirildi.
+// Merkezi statik içerik katmanı — tüm görseller yerel /public altında.
+// Tüm canlı veri backend /api/v1 üzerinden gelir.
 
 export type TagTone = "orange" | "blue" | "pink" | "navy";
 
@@ -22,6 +22,7 @@ export interface NewsItem {
   time: string;
   image: string;
   href: string;
+  slug: string;
 }
 
 export interface ExploreItem {
@@ -40,6 +41,7 @@ export interface EventItem {
   toneClass: "orange-text" | "pink-text" | "red-text";
   title: string;
   location: string;
+  href?: string;
 }
 
 export interface PlaceItem {
@@ -48,6 +50,9 @@ export interface PlaceItem {
   category: string;
   district: string;
   image: string;
+  href?: string;
+  /** Etiket rozeti için renk tonu (haber kartlarındaki tone ile aynı: orange|blue|pink|navy) */
+  tone?: "orange" | "blue" | "pink" | "navy";
 }
 
 export interface VideoItem {
@@ -64,7 +69,7 @@ export interface InstagramItem {
   image: string;
 }
 
-const SITE = "https://sariyerlife.com";
+const SITE = "";
 
 export const heroSlides: HeroSlide[] = [
   {
@@ -74,7 +79,7 @@ export const heroSlides: HeroSlide[] = [
     description:
       "Sarıyer Life manşeti: kamera arkasında kurulan tezgâh, emrivaki fatura dayatması ve gazeteciliğin ilkelerine dair dosya haber.",
     ctaLabel: "Haberi Oku",
-    ctaHref: `${SITE}/kamera-arkasindan-emrivaki-fatura-gazetecilik-bu-degil/`,
+    ctaHref: `/kamera-arkasindan-emrivaki-fatura-gazetecilik-bu-degil/`,
     image: "/images/sariyer/hero-gazetecilik.jpg",
   },
   {
@@ -84,7 +89,7 @@ export const heroSlides: HeroSlide[] = [
     description:
       "İstanbul'da yeni balıkçılık av sezonu açıldı. Sarıyer sahilinde palamut bolluğu tezgâhları şenlendirdi.",
     ctaLabel: "Haberi Oku",
-    ctaHref: `${SITE}/istanbulda-2026-2027-balikcilik-av-sezonu-acildi/`,
+    ctaHref: `/istanbulda-2026-2027-balikcilik-av-sezonu-acildi/`,
     image: "/images/sariyer/balik-sezon.jpg",
   },
   {
@@ -94,7 +99,7 @@ export const heroSlides: HeroSlide[] = [
     description:
       "75 yıllık çınar yeniden filizlendi. Yaşar Kalender'in hatırası, mahalle ruhu ve Süper Amatör hedefiyle Kireçburnu.",
     ctaLabel: "Haberi Oku",
-    ctaHref: `${SITE}/kirecburnunun-ikinci-bahari/`,
+    ctaHref: `/kirecburnunun-ikinci-bahari/`,
     image: "/images/sariyer/kirecburnu.jpg",
   },
   {
@@ -104,7 +109,7 @@ export const heroSlides: HeroSlide[] = [
     description:
       "İBB'nin yürüttüğü Rumeli Hisarı restorasyonu 6 yıldır bitmedi. İşleri azalan çevre esnafı çileden çıktı.",
     ctaLabel: "Haberi Oku",
-    ctaHref: "#news",
+    ctaHref: "/haberler",
     image: "/images/sariyer/rumeli-hisari.jpg",
   },
   {
@@ -114,7 +119,7 @@ export const heroSlides: HeroSlide[] = [
     description:
       "Sarıyer'de yokuşta kalan İETT otobüsü bariyerlere çarptı. Evlere metreler kala duran otobüs faciadan döndürdü.",
     ctaLabel: "Haberi Oku",
-    ctaHref: `${SITE}/sariyerde-iett-otobusu-bariyerlere-carpti-evlere-metreler-kala-durdu/`,
+    ctaHref: `/sariyerde-iett-otobusu-bariyerlere-carpti-evlere-metreler-kala-durdu/`,
     image: "/images/sariyer/iett-otobus.jpg",
   },
   {
@@ -124,7 +129,7 @@ export const heroSlides: HeroSlide[] = [
     description:
       "Trendyol 1. Lig 3. haftada Sarıyer, evinde Batman Petrolspor'a 2-1 mağlup oldu. Gol perdesi 37. dakikada açıldı.",
     ctaLabel: "Haberi Oku",
-    ctaHref: `${SITE}/sariyer-batmana-evinde-3-puan-birakti/`,
+    ctaHref: `/sariyer-batmana-evinde-3-puan-birakti/`,
     image: "/images/sariyer/sariyer-mac.jpg",
   },
   {
@@ -134,7 +139,7 @@ export const heroSlides: HeroSlide[] = [
     description:
       "Sezonun ilk günlerinde Sarıyer sahilinde palamut bolluğu yaşanıyor. Tezgâhlar doldu, fiyatlar düştü.",
     ctaLabel: "Haberi Oku",
-    ctaHref: `${SITE}/sariyer-sahilinde-palamut-bollugu/`,
+    ctaHref: `/sariyer-sahilinde-palamut-bollugu/`,
     image: "/images/sariyer/palamut.jpg",
   },
   {
@@ -144,7 +149,7 @@ export const heroSlides: HeroSlide[] = [
     description:
       "Sarıyer'deki 2 bin yıllık Pompei Sütunu bakımsızlıktan yok olma tehlikesiyle karşı karşıya.",
     ctaLabel: "Haberi Oku",
-    ctaHref: "#news",
+    ctaHref: "/haberler",
     image: "/images/sariyer/pompei.jpg",
   },
   {
@@ -154,7 +159,7 @@ export const heroSlides: HeroSlide[] = [
     description:
       "Sarıyer'in efsane lezzet duraklarından Sarıyer Kanatçısı'nın hikayesi — Boğaz'a karşı kanat keyfi.",
     ctaLabel: "Haberi Oku",
-    ctaHref: `${SITE}/sariyer-kanatcisinin-hikayesi/`,
+    ctaHref: `/sariyer-kanatcisinin-hikayesi/`,
     image: "/images/sariyer/kanatci.jpg",
   },
   {
@@ -164,7 +169,7 @@ export const heroSlides: HeroSlide[] = [
     description:
       "Ünlü ressam Berfin Uluman'dan Köşebaşı İstinye'de unutulmaz iftar — Sarıyer'de lezzet durakları.",
     ctaLabel: "Haberi Oku",
-    ctaHref: `${SITE}/unlu-ressam-berfin-ulumandan-kosebasi-istinyede-unutulmaz-iftar/`,
+    ctaHref: `/unlu-ressam-berfin-ulumandan-kosebasi-istinyede-unutulmaz-iftar/`,
     image: "/images/sariyer/kosebasi-iftar.jpg",
   },
 ];
@@ -179,7 +184,8 @@ export const newsItems: NewsItem[] = [
     tone: "orange",
     time: "3 Eylül 2026",
     image: "/images/sariyer/hero-gazetecilik.jpg",
-    href: `${SITE}/kamera-arkasindan-emrivaki-fatura-gazetecilik-bu-degil/`,
+    href: "/haberler/kamera-arkasindan-emrivaki-fatura-gazetecilik-bu-degil",
+    slug: "kamera-arkasindan-emrivaki-fatura-gazetecilik-bu-degil",
   },
   {
     id: 2,
@@ -189,7 +195,8 @@ export const newsItems: NewsItem[] = [
     tone: "blue",
     time: "1 Eylül 2026",
     image: "/images/sariyer/balik-sezon.jpg",
-    href: `${SITE}/istanbulda-2026-2027-balikcilik-av-sezonu-acildi/`,
+    href: "/haberler/istanbulda-2026-2027-balikcilik-av-sezonu-acildi",
+    slug: "istanbulda-2026-2027-balikcilik-av-sezonu-acildi",
   },
   {
     id: 3,
@@ -199,7 +206,8 @@ export const newsItems: NewsItem[] = [
     tone: "pink",
     time: "29 Ağustos 2026",
     image: "/images/sariyer/iett-otobus.jpg",
-    href: `${SITE}/sariyerde-iett-otobusu-bariyerlere-carpti-evlere-metreler-kala-durdu/`,
+    href: "/haberler/sariyerde-iett-otobusu-bariyerlere-carpti-evlere-metreler-kala-durdu",
+    slug: "sariyerde-iett-otobusu-bariyerlere-carpti-evlere-metreler-kala-durdu",
   },
   {
     id: 4,
@@ -209,7 +217,8 @@ export const newsItems: NewsItem[] = [
     tone: "navy",
     time: "24 Ağustos 2026",
     image: "/images/sariyer/sariyer-mac.jpg",
-    href: `${SITE}/sariyer-batmana-evinde-3-puan-birakti/`,
+    href: "/haberler/sariyer-batmana-evinde-3-puan-birakti",
+    slug: "sariyer-batmana-evinde-3-puan-birakti",
   },
   {
     id: 5,
@@ -219,7 +228,8 @@ export const newsItems: NewsItem[] = [
     tone: "blue",
     time: "23 Ağustos 2026",
     image: "/images/sariyer/palamut.jpg",
-    href: `${SITE}/sariyer-sahilinde-palamut-bollugu/`,
+    href: "/haberler/sariyer-sahilinde-palamut-bollugu",
+    slug: "sariyer-sahilinde-palamut-bollugu",
   },
   {
     id: 6,
@@ -229,7 +239,8 @@ export const newsItems: NewsItem[] = [
     tone: "navy",
     time: "25 Ağustos 2026",
     image: "/images/sariyer/kirecburnu.jpg",
-    href: `${SITE}/kirecburnunun-ikinci-bahari/`,
+    href: "/haberler/kirecburnunun-ikinci-bahari",
+    slug: "kirecburnunun-ikinci-bahari",
   },
   {
     id: 7,
@@ -239,7 +250,8 @@ export const newsItems: NewsItem[] = [
     tone: "orange",
     time: "Ağustos 2026",
     image: "/images/sariyer/rumeli-hisari.jpg",
-    href: `${SITE}/`,
+    href: "/haberler/rumeli-hisari-restorasyonu-6-yildir-bitmedi",
+    slug: "rumeli-hisari-restorasyonu-6-yildir-bitmedi",
   },
   {
     id: 8,
@@ -249,16 +261,17 @@ export const newsItems: NewsItem[] = [
     tone: "pink",
     time: "Ağustos 2026",
     image: "/images/sariyer/pompei.jpg",
-    href: `${SITE}/`,
+    href: "/haberler/sariyerde-2-bin-yillik-pompei-sutunu-bakimslizga-terk-edildi",
+    slug: "sariyerde-2-bin-yillik-pompei-sutunu-bakimslizga-terk-edildi",
   },
 ];
 
 export const exploreItems: ExploreItem[] = [
-  { id: 1, label: "Gezilecek Yerler", image: "/images/sariyer/pompei.jpg", href: "#places" },
-  { id: 2, label: "Doğa & Plajlar", image: "/images/sariyer/palamut.jpg", href: "#places" },
-  { id: 3, label: "Tarihi Yerler", image: "/images/sariyer/rumeli-hisari.jpg", href: "#places" },
-  { id: 4, label: "Mekanlar", image: "/images/sariyer/kosebasi-iftar.jpg", href: "#places" },
-  { id: 5, label: "Mahalleler", image: "/images/sariyer/panorama.jpg", href: "#places" },
+  { id: 1, label: "Gezilecek Yerler", image: "/images/sariyer/pompei.jpg", href: "/yerler/mekanlar" },
+  { id: 2, label: "Doğa & Plajlar", image: "/images/sariyer/palamut.jpg", href: "/yerler/doga" },
+  { id: 3, label: "Tarihi Yerler", image: "/images/sariyer/rumeli-hisari.jpg", href: "/yerler/tarihi" },
+  { id: 4, label: "Mekanlar", image: "/images/sariyer/kosebasi-iftar.jpg", href: "/yerler/mekanlar" },
+  { id: 5, label: "Mahalleler", image: "/images/sariyer/panorama.jpg", href: "/yerler/genel" },
 ];
 
 export const eventItems: EventItem[] = [
@@ -423,12 +436,56 @@ export const instagramItems: InstagramItem[] = [
   { id: 8, label: "Sarıyer panorama", caption: "Sarıyer'den kareler", image: "/images/sariyer/panorama.jpg" },
 ];
 
-export const navLinks = [
-  { label: "Ana Sayfa", href: "#top", active: true },
-  { label: "Haberler", href: "#news", hasDropdown: true },
-  { label: "Sarıyer'i Keşfet", href: "#discover", hasDropdown: true },
-  { label: "Etkinlikler", href: "#events" },
-  { label: "Mekanlar", href: "#places" },
-  { label: "Yaşam", href: "#news" },
+export type NavLink = {
+  label: string;
+  href: string;
+  active?: boolean;
+  hasDropdown?: boolean;
+  dropdownItems?: Array<{ label: string; href: string }>;
+};
+
+export const navLinks: NavLink[] = [
+  { label: "Ana Sayfa", href: "/", active: true },
+  {
+    label: "Haberler",
+    href: "/haberler",
+    hasDropdown: true,
+    dropdownItems: [
+      { label: "Son Haberler", href: "/news" },
+      { label: "Gündem", href: "/haberler/kategori/gundem" },
+      { label: "Spor", href: "/haberler/kategori/spor" },
+      { label: "Kültür & Sanat", href: "/haberler/kategori/kultur" },
+      { label: "Yaşam", href: "/haberler/kategori/yasam" },
+    ],
+  },
+  {
+    label: "Sarıyer'i Keşfet",
+    href: "#discover",
+    hasDropdown: true,
+    dropdownItems: [
+      { label: "Mekanlar", href: "#places" },
+      { label: "Etkinlikler", href: "#events" },
+      { label: "Nöbetçi Eczaneler", href: "#pharmacies" },
+      { label: "Sarıyer Life TV", href: "#tv" },
+      { label: "Instagram", href: "#instagram" },
+    ],
+  },
   { label: "Videolar", href: "#tv" },
 ];
+
+import { pharmacyItems } from "@/data/pharmacies";
+
+export function getStaticFallback() {
+  return {
+    heroSlides: heroSlides,
+    newsItems: newsItems,
+    videoItems: videoItems,
+    placeItems: placeItems,
+    pharmacyItems: pharmacyItems,
+    eventItems: eventItems,
+    instagramItems: instagramItems,
+    navLinks,
+    exploreItems: exploreItems,
+    placeFilters: [],
+  };
+}

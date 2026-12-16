@@ -1,23 +1,29 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Clock } from "lucide-react";
+import { Clock, ArrowRight } from "lucide-react";
 import SectionHead from "./SectionHead";
-import BookmarkButton from "./BookmarkButton";
-import { newsItems } from "@/data/content";
+import { newsItems as staticNewsItems, NewsItem } from "@/data/content";
 
-export default function NewsSection() {
+interface Props {
+  initialItems?: NewsItem[];
+}
+
+export default function NewsSection({ initialItems }: Props = {}) {
+  const items = initialItems && initialItems.length > 0 ? initialItems : staticNewsItems;
   return (
     <section className="section" id="news">
       <div className="container">
+        <div className="news-header-animate">
         <SectionHead
           title="Son Gelişmeler"
           subtitle="Sarıyer'den en son haberler"
           linkLabel="Tüm Haberler"
-          linkHref="#news"
+          linkHref="/haberler"
         />
+        </div>
         {/* Bootstrap grid: mobil 1, tablet 2, masaüstü 4 sütun */}
-        <div className="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3">
-          {newsItems.map((item) => (
+        <div className="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3 animate-stagger">
+          {items.map((item) => (
             <div className="col" key={item.id}>
             <article className="news-card h-100">
               <Link href={item.href} aria-label={item.title}>
@@ -41,7 +47,9 @@ export default function NewsSection() {
                 <span style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}>
                   <Clock size={14} aria-hidden="true" /> {item.time}
                 </span>
-                <BookmarkButton />
+                <Link href={item.href} className="read-more">
+                  Devamı <ArrowRight size={14} aria-hidden="true" />
+                </Link>
               </div>
             </article>
             </div>

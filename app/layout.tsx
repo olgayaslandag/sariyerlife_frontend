@@ -1,17 +1,12 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import { Asap } from "next/font/google";
 import "./globals.css";
 import UtilityBar from "@/components/UtilityBar";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import ScrollToTop from "@/components/ScrollToTop";
-
-const asap = Asap({
-  subsets: ["latin", "latin-ext"],
-  weight: ["300", "400", "500", "600", "700"],
-  display: "swap",
-});
+import ClickPreloader from "@/components/ClickPreloader";
+import ScrollAnimations from "@/components/ScrollAnimations";
 
 export const metadata: Metadata = {
   title: {
@@ -20,7 +15,7 @@ export const metadata: Metadata = {
   },
   description:
     "Sarıyer'den haberler, etkinlikler, mekanlar ve yaşam rehberi. Tarabya'dan Kilyos'a Sarıyer'e dair her şey.",
-  metadataBase: new URL("https://sariyerlife.com"),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
   openGraph: {
     type: "website",
     locale: "tr_TR",
@@ -33,7 +28,10 @@ export const metadata: Metadata = {
     title: "Sarıyer Life | Hayatın İçinden Sarıyer",
     description: "Sarıyer'den haberler, etkinlikler, mekanlar ve yaşam rehberi.",
   },
-  icons: { icon: "/favicon.png" },
+  icons: {
+    icon: "/favicon.png",
+    apple: "/favicon.png",
+  },
 };
 
 export default function RootLayout({
@@ -50,8 +48,19 @@ export default function RootLayout({
           integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
           crossOrigin="anonymous"
         />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Asap:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+        />
       </head>
-      <body className={asap.className}>
+      <body>
+        <ClickPreloader />
+        <div className="click-preloader" aria-hidden="true">
+          <div className="click-preloader-spinner" />
+        </div>
+        <ScrollAnimations />
         <ScrollToTop />
         <UtilityBar />
         <SiteHeader />
@@ -64,8 +73,8 @@ export default function RootLayout({
               "@context": "https://schema.org",
               "@type": "NewsMediaOrganization",
               name: "Sarıyer Life",
-              url: "https://sariyerlife.com",
-              logo: "https://sariyerlife.com/img/logo-main.png",
+              url: "/",
+              logo: "/images/logo-main.png",
               sameAs: [
                 "https://www.instagram.com/sariyerlife_/",
                 "https://www.youtube.com/channel/UC5zlecmAVu4JLfCtF0wre3Q",

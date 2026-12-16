@@ -1,44 +1,29 @@
 "use client";
 
-import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { MapPin, Phone } from "lucide-react";
 import SectionHead from "./SectionHead";
-import { pharmacyItems } from "@/data/pharmacies";
+import { pharmacyItems as staticPharmacyItems, Pharmacy } from "@/data/pharmacies";
 
-export default function PharmacySection() {
-  const [active, setActive] = useState<string>("Tümü");
+interface Props {
+  initialItems?: Pharmacy[];
+}
 
-  const districts = ["Tümü", ...Array.from(new Set(pharmacyItems.map((p) => p.dist)))];
-
-  const filtered = active === "Tümü" ? pharmacyItems : pharmacyItems.filter((p) => p.dist === active);
-
+export default function PharmacySection({ initialItems }: Props = {}) {
+  const items = initialItems && initialItems.length > 0 ? initialItems : staticPharmacyItems;
+  const usingStatic = !initialItems || initialItems.length === 0;
   return (
     <section className="pharmacies animate-on-scroll" id="pharmacies">
       <div className="container">
         <SectionHead
           title="Nöbetçi Eczaneler"
-          subtitle="Sarıyer ve çevresindeki nöbetçi eczaneler"
+          subtitle="Sarıyer ve çevresindeki nöbetçi eczaneler (bilgi amacıdır)"
           linkLabel="Tüm Eczaneler"
-          linkHref="#pharmacies"
+          linkHref={usingStatic ? "/news" : "#pharmacies"}
         />
-        <div className="filters" role="tablist" aria-label="İlçe filtresi">
-          {districts.map((label) => (
-            <button
-              key={label}
-              type="button"
-              role="tab"
-              aria-selected={active === label}
-              className={active === label ? "selected" : undefined}
-              onClick={() => setActive(label)}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
         <div className="pharmacy-grid row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-3 animate-stagger">
-          {filtered.map((pharmacy) => (
+          {items.map((pharmacy) => (
             <div className="col" key={pharmacy.name + pharmacy.address}>
               <article className="pharmacy-card h-100">
                 <div className="pharmacy-body">
@@ -66,6 +51,13 @@ export default function PharmacySection() {
               </article>
             </div>
           ))}
+          {usingStatic && (
+            <div className="col-12">
+              <p style={{ fontSize: "0.8rem", color: "var(--muted)", textAlign: "center", padding: "1rem" }}>
+                Eczane bilgileri sadece bilgilendirme amacıyla sunulmaktadır. Gerçek ve güncel nöbetçi eczane bilgileri için ilgili resmi websiteye başvurulması önerilir.
+              </p>
+            </div>
+          )}
         </div>
       </div>
     </section>

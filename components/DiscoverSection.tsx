@@ -1,8 +1,13 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { exploreItems } from "@/data/content";
+import { exploreItems as staticExploreItems, ExploreItem } from "@/data/content";
 
-export default function DiscoverSection() {
+interface Props {
+  initialItems?: ExploreItem[];
+}
+
+export default function DiscoverSection({ initialItems }: Props = {}) {
+  const items = initialItems && initialItems.length > 0 ? initialItems : staticExploreItems;
   return (
     <section className="discover animate-on-scroll" id="discover">
       {/* Bootstrap grid: metin + kartlar */}
@@ -23,7 +28,7 @@ export default function DiscoverSection() {
         </div>
         <div className="col-12 col-lg-9 animate-slide-right">
         <div className="row row-cols-2 row-cols-md-3 row-cols-lg-5 g-2 animate-stagger">
-          {exploreItems.map((item, i) => (
+          {items.map((item, i) => (
             <div className="col" key={item.id}>
             <Link
               href={item.href}

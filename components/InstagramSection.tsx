@@ -2,9 +2,20 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Camera, Heart } from "lucide-react";
 import { InstagramIcon } from "./BrandIcons";
-import { instagramItems } from "@/data/content";
+import { instagramItems as staticInstagramItems, InstagramItem } from "@/data/content";
 
-export default function InstagramSection() {
+interface Props {
+  initialItems?: InstagramItem[];
+}
+
+export default function InstagramSection({ initialItems }: Props = {}) {
+  // Canlı veri önce gelir; 8 sütunu doldurmak için eksik kalan yerler statik
+  // görsellerle tamamlanır (WP'de instagram kategorisi boşsa tamamı statik olur).
+  const merged = new Map<number, InstagramItem>();
+  for (const item of [...(initialItems ?? []), ...staticInstagramItems]) {
+    if (!merged.has(item.id)) merged.set(item.id, item);
+  }
+  const items = [...merged.values()].slice(0, 8);
   return (
     <section className="instagram animate-on-scroll" id="instagram">
       <div className="container">
@@ -30,7 +41,7 @@ export default function InstagramSection() {
         </div>
         {/* Instagram 8 sütun: Bootstrap row + tamamlayıcı .insta-8 (mobil 2 / tablet 4 / masaüstü 8) */}
         <div className="row g-2 insta-8 animate-stagger" aria-label="Sarıyer Life Instagram gönderileri">
-          {instagramItems.map((item) => (
+          {items.map((item) => (
             <div key={item.id}>
             <Link
               className="ig"
@@ -50,7 +61,7 @@ export default function InstagramSection() {
               />
               <span className="ig-overlay">
                  <Heart size={14} aria-hidden="true" /> {item.caption}
-              </span>
+               </span>
             </Link>
             </div>
           ))}

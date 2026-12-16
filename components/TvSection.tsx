@@ -1,9 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Play } from "lucide-react";
-import { videoItems } from "@/data/content";
+import { videoItems as staticVideoItems, VideoItem } from "@/data/content";
 
-export default function TvSection() {
+interface Props {
+  initialItems?: VideoItem[];
+}
+
+export default function TvSection({ initialItems }: Props = {}) {
+  const items = initialItems && initialItems.length > 0 ? initialItems : staticVideoItems;
   return (
     <section className="tv animate-on-scroll" id="tv">
       {/* Bootstrap grid: metin (3) + videolar (9) */}
@@ -26,15 +31,15 @@ export default function TvSection() {
           </Link>
         </div>
         <div className="col-12 col-lg-9 animate-slide-right">
-        <div className="row row-cols-2 row-cols-sm-3 row-cols-lg-5 g-2 animate-stagger">
-          {videoItems.map((video) => (
+        <div className="row row-cols-2 row-cols-sm-3 row-cols-lg-6 g-2 animate-stagger">
+          {items.map((video) => (
             <div className="col" key={video.id}>
             <div
               className="video"
               style={{ position: "relative" }}
             >
               <Image
-                src={video.thumb}
+                src={video.thumb || "/images/sariyer/panorama.jpg"}
                 alt={video.label}
                 fill
                 sizes="(max-width: 700px) 40vw, 200px"
@@ -48,7 +53,9 @@ export default function TvSection() {
                 rel="noopener"
                 aria-label={video.label}
               >
-                 <Play size={28} fill="currentColor" aria-hidden="true" />
+                <span className="video-play-icon" aria-hidden="true">
+                  <Play size={28} />
+                </span>
               </Link>
             </div>
             </div>

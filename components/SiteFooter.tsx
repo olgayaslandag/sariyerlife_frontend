@@ -9,12 +9,13 @@ export default function SiteFooter() {
       <div className="container">
         <div className="footer-grid row g-4 pb-5 animate-stagger">
         <div className="col-12 col-lg-4 footer-brand footer-logo animate-slide-left">
-          <Image
-            src="/images/logo-main.png"
-            alt="Sarıyer Life - Hayatın İçinden Sarıyer"
-            width={200}
-            height={28}
-          />
+<Image
+              src="/images/logo-main.png"
+              alt="Sarıyer Life - Hayatın İçinden Sarıyer"
+              width={200}
+              height={28}
+              style={{ width: "100%", height: "auto" }}
+            />
           <small>Hayatın İçinden Sarıyer</small>
           <p>
             Tarabya'dan Kilyos'a; Maslak'tan Ayazağa'ya, Yeniköy'den Garipçe'ye…
@@ -25,7 +26,7 @@ export default function SiteFooter() {
         <div className="col-6 col-lg-2 animate-slide-up">
           <h4>Hızlı Erişim</h4>
           <Link href="#top">Ana Sayfa</Link>
-          <Link href="#news">Haberler</Link>
+          <Link href="/haberler">Haberler</Link>
           <Link href="#discover">Sarıyer'i Keşfet</Link>
           <Link href="#events">Etkinlikler</Link>
         </div>
