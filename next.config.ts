@@ -12,6 +12,7 @@ const backendHost = (() => {
 })();
 
 const nextConfig: NextConfig = {
+  output: "standalone",
   reactStrictMode: true,
   poweredByHeader: false,
   // Geliştirme sunucusuna `linuxmint.local` gibi yerel host adlardan erişim
