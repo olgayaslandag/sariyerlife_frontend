@@ -13,6 +13,11 @@ RUN npm ci
 # Rebuild the source code only when needed
 FROM base AS builder
 WORKDIR /app
+ARG BACKEND_API_URL
+ARG NEXT_PUBLIC_SITE_URL
+ENV BACKEND_API_URL=${BACKEND_API_URL}
+ENV NEXT_PUBLIC_SITE_URL=${NEXT_PUBLIC_SITE_URL}
+
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 

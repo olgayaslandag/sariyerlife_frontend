@@ -3,9 +3,9 @@
 import { useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ShoppingBag, LayoutGrid, Image as ImageIcon, MapPin, GlassWater, Coffee, Users, UtensilsCrossed } from "lucide-react";
+import { ShoppingBag, LayoutGrid, Image as ImageIcon, MapPin, GlassWater, Coffee, Users, UtensilsCrossed } from "lucide-react";
 import SectionHead from "./SectionHead";
-import { placeItems as staticPlaceItems, PlaceItem } from "@/data/content";
+import type { PlaceItem } from "@/data/content";
 
 const filterIcons = [
   LayoutGrid,
@@ -19,21 +19,22 @@ const filterIcons = [
 ];
 
 interface Props {
-  initialItems?: PlaceItem[];
-  initialFilters?: string[];
+  initialItems: PlaceItem[];
+  initialFilters: string[];
 }
 
-export default function PlacesSection({ initialItems, initialFilters }: Props = {}) {
-  const [active, setActive] = useState<string>(initialFilters?.[0] || "Tümü");
+export default function PlacesSection({ initialItems, initialFilters }: Props) {
+  const [active, setActive] = useState<string>(initialFilters[0] || "Tümü");
 
-  const items = initialItems && initialItems.length > 0 ? initialItems : staticPlaceItems;
-  const filters = initialFilters && initialFilters.length > 0 ? initialFilters : [];
+  const items = initialItems;
+  const filters = initialFilters;
 
   const filtered = useMemo(() => {
     if (active === "Tümü") return items;
-    const hit = items.filter((p) => p.category === active);
-    return hit.length > 0 ? hit : items;
+    return items.filter((p) => p.category === active);
   }, [active, items]);
+
+  if (items.length === 0) return null;
 
   return (
     <section className="places animate-on-scroll" id="places">
@@ -71,14 +72,16 @@ export default function PlacesSection({ initialItems, initialFilters }: Props = 
             <article className="news-card h-100">
               <Link href={place.href ?? "#places"} aria-label={place.name}>
                 <div className="thumb" style={{ position: "relative" }}>
-                  <Image
-                    src={place.image}
-                    alt={place.name}
-                    fill
-                    sizes="(max-width: 700px) 100vw, (max-width: 900px) 50vw, 25vw"
-                    style={{ objectFit: "cover" }}
-                    loading="lazy"
-                  />
+                  {place.image && (
+                    <Image
+                      src={place.image}
+                      alt={place.name}
+                      fill
+                      sizes="(max-width: 700px) 100vw, (max-width: 900px) 50vw, 25vw"
+                      style={{ objectFit: "cover" }}
+                      loading="lazy"
+                    />
+                  )}
                   <span className={`tag ${place.tone || "blue"}`}>{place.category}</span>
                 </div>
               </Link>
@@ -99,18 +102,6 @@ export default function PlacesSection({ initialItems, initialFilters }: Props = 
             </div>
           ))}
         </div>
-        {filtered.length === 0 && (
-          <p className="text-muted">
-            Bu kategoride mekan bulunamadı.{" "}
-            <button
-              type="button"
-              className="btn btn-sm btn-dark"
-              onClick={() => setActive("Tümü")}
-            >
-               Tümünü göster <ArrowRight size={16} aria-hidden="true" />
-            </button>
-          </p>
-        )}
       </div>
     </section>
   );

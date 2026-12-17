@@ -1,14 +1,17 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Play } from "lucide-react";
-import { videoItems as staticVideoItems, VideoItem } from "@/data/content";
+import type { VideoItem } from "@/data/content";
 
 interface Props {
-  initialItems?: VideoItem[];
+  initialItems: VideoItem[];
 }
 
-export default function TvSection({ initialItems }: Props = {}) {
-  const items = initialItems && initialItems.length > 0 ? initialItems : staticVideoItems;
+export default function TvSection({ initialItems }: Props) {
+  const items = initialItems;
+
+  if (items.length === 0) return null;
+
   return (
     <section className="tv animate-on-scroll" id="tv">
       {/* Bootstrap grid: metin (3) + videolar (9) */}
@@ -38,14 +41,16 @@ export default function TvSection({ initialItems }: Props = {}) {
               className="video"
               style={{ position: "relative" }}
             >
-              <Image
-                src={video.thumb || "/images/sariyer/panorama.jpg"}
-                alt={video.label}
-                fill
-                sizes="(max-width: 700px) 40vw, 200px"
-                style={{ objectFit: "cover" }}
-                loading="lazy"
-              />
+              {video.thumb && (
+                <Image
+                  src={video.thumb}
+                  alt={video.label}
+                  fill
+                  sizes="(max-width: 700px) 40vw, 200px"
+                  style={{ objectFit: "cover" }}
+                  loading="lazy"
+                />
+              )}
               <Link
                 className="video-btn"
                 href={video.href}

@@ -2,14 +2,17 @@ import Image from "next/image";
 import Link from "next/link";
 import { Clock, ArrowRight } from "lucide-react";
 import SectionHead from "./SectionHead";
-import { newsItems as staticNewsItems, NewsItem } from "@/data/content";
+import type { NewsItem } from "@/data/content";
 
 interface Props {
-  initialItems?: NewsItem[];
+  initialItems: NewsItem[];
 }
 
-export default function NewsSection({ initialItems }: Props = {}) {
-  const items = initialItems && initialItems.length > 0 ? initialItems : staticNewsItems;
+export default function NewsSection({ initialItems }: Props) {
+  const items = initialItems;
+
+  if (items.length === 0) return null;
+
   return (
     <section className="section" id="news">
       <div className="container">
@@ -28,14 +31,16 @@ export default function NewsSection({ initialItems }: Props = {}) {
             <article className="news-card h-100">
               <Link href={item.href} aria-label={item.title}>
                 <div className="thumb" style={{ position: "relative" }}>
-                  <Image
-                    src={item.image}
-                    alt={item.title}
-                    fill
-                    sizes="(max-width: 700px) 100vw, (max-width: 900px) 50vw, 25vw"
-                    style={{ objectFit: "cover" }}
-                    loading="lazy"
-                  />
+                  {item.image && (
+                    <Image
+                      src={item.image}
+                      alt={item.title}
+                      fill
+                      sizes="(max-width: 700px) 100vw, (max-width: 900px) 50vw, 25vw"
+                      style={{ objectFit: "cover" }}
+                      loading="lazy"
+                    />
+                  )}
                   <span className={`tag ${item.tone}`}>{item.tag}</span>
                 </div>
               </Link>

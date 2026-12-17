@@ -2,20 +2,17 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Camera, Heart } from "lucide-react";
 import { InstagramIcon } from "./BrandIcons";
-import { instagramItems as staticInstagramItems, InstagramItem } from "@/data/content";
+import type { InstagramItem } from "@/data/content";
 
 interface Props {
-  initialItems?: InstagramItem[];
+  initialItems: InstagramItem[];
 }
 
-export default function InstagramSection({ initialItems }: Props = {}) {
-  // Canlı veri önce gelir; 8 sütunu doldurmak için eksik kalan yerler statik
-  // görsellerle tamamlanır (WP'de instagram kategorisi boşsa tamamı statik olur).
-  const merged = new Map<number, InstagramItem>();
-  for (const item of [...(initialItems ?? []), ...staticInstagramItems]) {
-    if (!merged.has(item.id)) merged.set(item.id, item);
-  }
-  const items = [...merged.values()].slice(0, 8);
+export default function InstagramSection({ initialItems }: Props) {
+  const items = initialItems;
+
+  if (items.length === 0) return null;
+
   return (
     <section className="instagram animate-on-scroll" id="instagram">
       <div className="container">
@@ -51,14 +48,16 @@ export default function InstagramSection({ initialItems }: Props = {}) {
               aria-label={item.label}
               style={{ position: "relative" }}
             >
-              <Image
-                src={item.image}
-                alt={item.label}
-                fill
-                sizes="(max-width: 575px) 50vw, (max-width: 991px) 25vw, 12vw"
-                style={{ objectFit: "cover" }}
-                loading="lazy"
-              />
+              {item.image && (
+                <Image
+                  src={item.image}
+                  alt={item.label}
+                  fill
+                  sizes="(max-width: 575px) 50vw, (max-width: 991px) 25vw, 12vw"
+                  style={{ objectFit: "cover" }}
+                  loading="lazy"
+                />
+              )}
               <span className="ig-overlay">
                  <Heart size={14} aria-hidden="true" /> {item.caption}
                </span>

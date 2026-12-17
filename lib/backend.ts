@@ -1,6 +1,6 @@
 // Laravel headless CMS backend veri katmanı.
 // Frontend BU katman dışında hiçbir yere veri çekmez; tüm istekler
-// backend `/api/v1/*` uç noktalarına gider.
+// backend uç noktalarına gider (yol .env BACKEND_API_URL içinde tanımlı).
 //
 // Sadece sunucu tarafında (server component / API route) çalışır.
 
@@ -17,10 +17,11 @@ export interface VideoItem {
 
 export type { Pharmacy };
 
-const BACKEND_URL =
-  process.env.BACKEND_API_URL ||
-  process.env.NEXT_PUBLIC_BACKEND_URL ||
-  "http://localhost:8009";
+const BACKEND_URL = process.env.BACKEND_API_URL;
+
+if (!BACKEND_URL) {
+  throw new Error("BACKEND_API_URL must be configured in frontend/.env");
+}
 
 // Backend yanıt zarfı: { data: ..., meta: { current_page, per_page, total, total_pages } }
 interface BackendListMeta {
@@ -37,6 +38,17 @@ interface BackendListResponse<T> {
 
 interface BackendItemResponse<T> {
   data: T;
+}
+
+class BackendApiError extends Error {
+  constructor(
+    readonly status: number,
+    path: string,
+    statusText: string
+  ) {
+    super(`Backend API error (${path}): ${status} ${statusText}`);
+    this.name = "BackendApiError";
+  }
 }
 
 // Backend PostResource şekli
@@ -164,7 +176,7 @@ async function backendGet<T>(
     headers: { Accept: "application/json" },
   });
   if (!response.ok) {
-    throw new Error(`Backend API error (${path}): ${response.status} ${response.statusText}`);
+    throw new BackendApiError(response.status, path, response.statusText);
   }
   return response.json() as Promise<T>;
 }
@@ -195,8 +207,12 @@ export async function fetchPostBySlug(slug: string): Promise<Post | null> {
     // URL'den decodeilmiş haliyle gelir, bu yüzden encode etmeden gönderiyoruz.
     const item = await backendGet<BackendItemResponse<Post>>(`posts/${slug}`);
     return item.data;
-  } catch {
-    return null;
+  } catch (error) {
+    if (error instanceof BackendApiError && error.status === 404) {
+      return null;
+    }
+
+    throw error;
   }
 }
 
@@ -218,8 +234,6 @@ export async function fetchTags(): Promise<Tag[]> {
   return list.data;
 }
 
-// Eczane: dış servis hatası sayfanın geri kalanını bozmasın diye
-// yakalanır ve boş dizi döner.
 export async function fetchPharmacies(): Promise<Pharmacy[]> {
   try {
     return await backendGet<Pharmacy[]>("pharmacies");
@@ -248,7 +262,6 @@ export interface WeatherData {
   days: WeatherDay[];
 }
 
-// Hava durumu: dış servis hatası üst barı bozmasın diye yakalanır, null döner.
 export async function fetchWeather(): Promise<WeatherData | null> {
   try {
     return await backendGet<WeatherData>("weather");
@@ -257,7 +270,6 @@ export async function fetchWeather(): Promise<WeatherData | null> {
   }
 }
 
-// Videolar: backend `/api/v1/videos` uç noktasından gelir; hata olursa boş dizi.
 export async function fetchVideos(): Promise<VideoItem[]> {
   try {
     const response = await backendGet<{ data: VideoItem[] }>("videos");

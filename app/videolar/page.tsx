@@ -1,5 +1,4 @@
 import { fetchVideos } from "@/lib/backend";
-import VideoItem from "@/data/content";
 import Link from "next/link";
 
 export const revalidate = 300;

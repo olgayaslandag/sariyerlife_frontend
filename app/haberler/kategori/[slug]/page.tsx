@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { fetchPosts, fetchCategories, featuredImageUrl, postDate, type Post, type Category } from "@/lib/backend";
 import Link from "next/link";
 import Image from "next/image";
@@ -7,20 +8,12 @@ import { notFound } from "next/navigation";
 export const revalidate = 300;
 
 async function getCategory(slug: string): Promise<Category | null> {
-  try {
-    const categories = await fetchCategories();
-    return categories.find((c) => c.slug === slug) ?? null;
-  } catch {
-    return null;
-  }
+  const categories = await fetchCategories();
+  return categories.find((c) => c.slug === slug) ?? null;
 }
 
 async function getPostsByCategory(categorySlug: string): Promise<Post[]> {
-  try {
-    return await fetchPosts({ per_page: 20, category: categorySlug });
-  } catch {
-    return [];
-  }
+  return fetchPosts({ per_page: 20, category: categorySlug });
 }
 
 function decodeHtmlEntities(text: string): string {
@@ -47,7 +40,7 @@ function titleCase(text: string): string {
     .join(" ");
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const category = await getCategory(slug);
 
@@ -59,6 +52,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
   const posts = await getPostsByCategory(category.slug);
   const excerpt = posts.length > 0 ? posts[0].excerpt ?? "" : "";
+  const image = posts.length > 0 ? featuredImageUrl(posts[0]) : "";
 
   return {
     title: decodeHtmlEntities(category.name),
@@ -68,10 +62,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       url: `/haberler/kategori/${slug}`,
       title: decodeHtmlEntities(category.name),
       description: excerpt ? decodeHtmlEntities(excerpt).substring(0, 160) : `${decodeHtmlEntities(category.name)} haberleri`,
-      images: posts.length > 0 ? featuredImageUrl(posts[0]) || "/images/sariyer/panorama.jpg" : "/images/sariyer/panorama.jpg",
+      images: image ? [image] : [],
     },
     twitter: {
-      card: "summary_large_image",
+      card: image ? "summary_large_image" : "summary",
       title: decodeHtmlEntities(category.name),
       description: excerpt ? decodeHtmlEntities(excerpt).substring(0, 160) : `${decodeHtmlEntities(category.name)} haberleri`,
     },

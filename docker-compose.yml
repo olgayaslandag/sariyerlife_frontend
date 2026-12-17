@@ -3,6 +3,9 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
+      args:
+        BACKEND_API_URL: ${BACKEND_API_URL:?Set BACKEND_API_URL in frontend/.env}
+        NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:?Set NEXT_PUBLIC_SITE_URL in frontend/.env}
     ports:
       - "3006:3000"
     environment:

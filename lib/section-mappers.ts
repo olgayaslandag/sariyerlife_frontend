@@ -33,23 +33,25 @@ function mapConvention(text: string): { Konum: string; İlçe: string } {
   return { Konum: "", İlçe: "" };
 }
 
-function mapEventPost(post: Post, categories: Category[]): {
+function mapEventPost(post: Post, categories: Category[], categorySlug: string): {
   id: number;
   day: string;
   month: string;
   datetime: string;
-  type: "KONSER" | "SERGİ" | "ATÖLYE" | "FESTİVAL";
+  type: string;
   toneClass: "orange-text" | "pink-text" | "red-text";
   title: string;
   location: string;
   href: string;
+  image: string;
+  excerpt: string;
 } {
   const categoryMap = new Map(
     categories.map((c) => [c.id, c.name.toLocaleUpperCase("tr")])
   );
   const categoryIds: number[] = (post.categories || []).map((c) => c.id);
-  let type: "KONSER" | "SERGİ" | "ATÖLYE" | "FESTİVAL" = "KONSER";
-  let toneClass: "orange-text" | "pink-text" | "red-text" = "pink-text";
+  let type = "ETKİNLİK";
+  let toneClass: "orange-text" | "pink-text" | "red-text" = "orange-text";
 
   for (const catId of categoryIds) {
     const catName = categoryMap.get(catId);
@@ -94,7 +96,9 @@ function mapEventPost(post: Post, categories: Category[]): {
     toneClass,
     title: normalizeTitleCase(post.title),
     location: convention.Konum,
-    href: "/etkinlikler/" + post.slug,
+    href: `/${categorySlug}/${post.slug}`,
+    image: featuredImageUrl(post),
+    excerpt: stripHtml(post.excerpt ?? "").substring(0, 140),
   };
 }
 
@@ -124,7 +128,7 @@ function mapPlacePost(post: Post, categories: Category[]): {
     categories.map((c) => [c.id, c.name.toLocaleUpperCase("tr")])
   );
   const categoryIds: number[] = (post.categories || []).map((c) => c.id);
-  let categoryName = "Kahvaltı";
+  let categoryName = "Mekan";
 
   for (const catId of categoryIds) {
     const catName = categoryMap.get(catId);
@@ -169,7 +173,7 @@ function mapPlacePost(post: Post, categories: Category[]): {
     name: normalizeTitleCase(post.title),
     category: categoryName,
     district: convention.İlçe || "",
-    image: featured || "/images/sariyer/panorama.jpg",
+    image: featured,
     href: "/yerler/" + post.slug,
     tone: toneByCategory[categoryName] || "blue",
   };
@@ -201,7 +205,7 @@ function mapExplorePost(post: Post, categories?: Category[]): {
   return {
     id: post.id,
     label,
-    image: featuredImageUrl(post) || "/images/sariyer/panorama.jpg",
+    image: featuredImageUrl(post),
     href: "/yerler/" + post.slug,
   };
 }
@@ -218,7 +222,7 @@ function mapInstagramPost(post: Post): {
     id: post.id,
     label: normalizeTitleCase(post.title),
     caption,
-    image: featuredImageUrl(post) || "/images/sariyer/panorama.jpg",
+    image: featuredImageUrl(post),
   };
 }
 

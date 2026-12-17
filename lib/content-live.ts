@@ -15,7 +15,7 @@ import {
   type Pharmacy,
 } from "@/lib/backend";
 import {
-  navLinks, getStaticFallback, type NewsItem, type VideoItem, type HeroSlide,
+  navLinks, type NewsItem, type VideoItem, type HeroSlide,
   type PlaceItem, type EventItem, type InstagramItem, type ExploreItem, type NavLink
 } from "@/data/content";
 
@@ -118,7 +118,7 @@ export async function fetchLiveContent(section?: "news" | "events" | "places" | 
   // 3. Her bölüme göre posts filterlemesi
   const sectionLimits = {
     news: 8,
-    events: 3,
+    events: 4,
     places: 12,
     explore: 6,
     instagram: 8,
@@ -137,6 +137,9 @@ export async function fetchLiveContent(section?: "news" | "events" | "places" | 
     per_page: sectionLimits.events,
     category: sectionSlugs.etkinlikler,
   });
+  // Olay href'i backend'ten gelen gerçek kategori slug'ı ile kurulur.
+  const eventCategorySlug =
+    categories.find((c) => c.slug === sectionSlugs.etkinlikler)?.slug ?? sectionSlugs.etkinlikler;
 
   // Places: mekanlar kategorisi
   const placesPosts: Post[] = await fetchPosts({
@@ -169,7 +172,7 @@ export async function fetchLiveContent(section?: "news" | "events" | "places" | 
       tag: categoryName.toUpperCase(),
       tone: getToneFromCategory(categoryName),
       time: formatDate(postDate(post)),
-      image: featuredImageUrl(post) || "/images/sariyer/panorama.jpg",
+      image: featuredImageUrl(post),
       href: `/haberler/${post.slug}`,
       slug: post.slug,
     };
@@ -182,7 +185,7 @@ export async function fetchLiveContent(section?: "news" | "events" | "places" | 
       id: post.id,
       href: `/haberler/${post.slug}`,
       label: normalizeTitleCase(stripHtml(post.title)),
-      thumb: youtubeId ? getYouTubeThumb(youtubeId) : featuredImageUrl(post) || "/images/sariyer/panorama.jpg",
+      thumb: youtubeId ? getYouTubeThumb(youtubeId) : featuredImageUrl(post),
     };
   });
 
@@ -193,7 +196,7 @@ export async function fetchLiveContent(section?: "news" | "events" | "places" | 
     description: stripHtml(post.excerpt ?? "").substring(0, 120),
     ctaLabel: "Haberi Oku",
     ctaHref: `/haberler/${post.slug}`,
-    image: featuredImageUrl(post) || "/images/sariyer/hero-gazetecilik.jpg",
+    image: featuredImageUrl(post),
   }));
 
   // 5. placeFilters: mekanlar çocuk kategorileri üzerine build
@@ -204,13 +207,12 @@ export async function fetchLiveContent(section?: "news" | "events" | "places" | 
   const placeFilters = ["Tümü", ...mekanlarChildren.map((id) => categoryById.get(id)?.name || "")].filter(Boolean);
 
   // 6. eventItems/placeItems/instagramItems/exploreItems mapped from posts
-  const mappedEventItems: EventItem[] = eventsPosts.map((post) => mapEventPost(post, categories));
+  const mappedEventItems: EventItem[] = eventsPosts.map((post) => mapEventPost(post, categories, eventCategorySlug));
   const mappedPlaceItems: PlaceItem[] = placesPosts.map((post) => mapPlacePost(post, categories));
   const mappedInstagramItems: InstagramItem[] = instagramPosts.map((post) => mapInstagramPost(post));
   const mappedExploreItems: ExploreItem[] = explorePosts.map((post) => mapExplorePost(post, categories));
 
-  // Eczane verisi çekilir; servis hatası yakalanır, sayfanın geri kalanı
-  // yaşasın diye boş diziyle devam edilir.
+  // Eczane verisi de backend API'sinden alınır.
   const pharmacies = await fetchPharmacies();
 
   return {
@@ -228,10 +230,6 @@ export async function fetchLiveContent(section?: "news" | "events" | "places" | 
 }
 
 export async function getAllContent() {
-  try {
-    await fetchMediaIndex(); // içerikteki WP URL'lerini /storage/... ile eşleştirmek için
-    return await fetchLiveContent();
-  } catch {
-    return getStaticFallback();
-  }
+  await fetchMediaIndex(); // içerikteki WP URL'lerini /storage/... ile eşleştirmek için
+  return fetchLiveContent();
 }

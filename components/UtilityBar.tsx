@@ -5,16 +5,12 @@ import { fetchWeather } from "@/lib/backend";
 export const revalidate = 300;
 
 function formatTurkishDate(date: Date): string {
-  try {
-    return new Intl.DateTimeFormat("tr-TR", {
-      day: "numeric",
-      month: "long",
-      year: "numeric",
-      weekday: "long",
-    }).format(date);
-  } catch {
-    return "1 Aralık 2026 Salı";
-  }
+  return new Intl.DateTimeFormat("tr-TR", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    weekday: "long",
+  }).format(date);
 }
 
 export default async function UtilityBar() {

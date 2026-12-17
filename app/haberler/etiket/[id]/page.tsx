@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { fetchPosts, fetchTags, featuredImageUrl, postDate, type Post, type Tag } from "@/lib/backend";
 import Link from "next/link";
 import Image from "next/image";
@@ -7,20 +8,12 @@ import { notFound } from "next/navigation";
 export const revalidate = 300;
 
 async function getTag(tagId: number): Promise<Tag | null> {
-  try {
-    const tags = await fetchTags();
-    return tags.find((t) => t.id === tagId) ?? null;
-  } catch {
-    return null;
-  }
+  const tags = await fetchTags();
+  return tags.find((t) => t.id === tagId) ?? null;
 }
 
 async function getPostsByTag(tagSlug: string): Promise<Post[]> {
-  try {
-    return await fetchPosts({ per_page: 20, tag: tagSlug });
-  } catch {
-    return [];
-  }
+  return fetchPosts({ per_page: 20, tag: tagSlug });
 }
 
 function decodeHtmlEntities(text: string): string {
@@ -47,7 +40,7 @@ function titleCase(text: string): string {
     .join(" ");
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
+export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const { id } = await params;
   const tagId = Number(id);
   const tag = await getTag(tagId);
@@ -60,6 +53,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
 
   const posts = await getPostsByTag(tag.slug);
   const excerpt = posts.length > 0 ? posts[0].excerpt ?? "" : "";
+  const image = posts.length > 0 ? featuredImageUrl(posts[0]) : "";
 
   return {
     title: `Etiket: ${decodeHtmlEntities(tag.name)}`,
@@ -69,10 +63,10 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
       url: `/haberler/etiket/${tagId}`,
       title: `Etiket: ${decodeHtmlEntities(tag.name)}`,
       description: excerpt ? decodeHtmlEntities(excerpt).substring(0, 160) : `${decodeHtmlEntities(tag.name)} haberleri`,
-      images: posts.length > 0 ? featuredImageUrl(posts[0]) || "/images/sariyer/panorama.jpg" : "/images/sariyer/panorama.jpg",
+      images: image ? [image] : [],
     },
     twitter: {
-      card: "summary_large_image",
+      card: image ? "summary_large_image" : "summary",
       title: `Etiket: ${decodeHtmlEntities(tag.name)}`,
       description: excerpt ? decodeHtmlEntities(excerpt).substring(0, 160) : `${decodeHtmlEntities(tag.name)} haberleri`,
     },

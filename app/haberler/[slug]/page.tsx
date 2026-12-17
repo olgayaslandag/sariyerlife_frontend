@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { fetchPostBySlug, fetchPosts, fetchCategories, fetchTags, fetchMediaIndex, featuredImageUrl, postDate, postHtml } from "@/lib/backend";
 import { notFound } from "next/navigation";
 import Image from "next/image";
@@ -30,7 +31,7 @@ function titleCase(text: string): string {
     .join(" ");
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const post = await fetchPostBySlug(slug);
 
@@ -51,12 +52,12 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       type: "article",
       url: `/haberler/${post.slug}`,
       title: postTitle,
-      images: [featuredImage || "/images/sariyer/panorama.jpg"],
+      images: featuredImage ? [featuredImage] : [],
     },
     twitter: {
-      card: "summary_large_image",
+      card: featuredImage ? "summary_large_image" : "summary",
       title: postTitle,
-      images: [featuredImage || "/images/sariyer/panorama.jpg"],
+      ...(featuredImage ? { images: [featuredImage] } : {}),
     },
   };
 }

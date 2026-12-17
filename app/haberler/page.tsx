@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { fetchPosts, fetchCategories, fetchTags, featuredImageUrl, postDate, type Post, type Category, type Tag } from "@/lib/backend";
 import Link from "next/link";
 import Image from "next/image";
@@ -6,27 +7,15 @@ import { ArrowLeft, Clock } from "lucide-react";
 export const revalidate = 300;
 
 async function getPosts(): Promise<Post[]> {
-  try {
-    return await fetchPosts({ per_page: 20 });
-  } catch {
-    return [];
-  }
+  return fetchPosts({ per_page: 20 });
 }
 
 async function getCategories(): Promise<Category[]> {
-  try {
-    return await fetchCategories();
-  } catch {
-    return [];
-  }
+  return fetchCategories();
 }
 
 async function getTags(): Promise<Tag[]> {
-  try {
-    return (await fetchTags()).slice(0, 12);
-  } catch {
-    return [];
-  }
+  return (await fetchTags()).slice(0, 12);
 }
 
 function decodeHtmlEntities(text: string): string {
@@ -53,9 +42,8 @@ function titleCase(text: string): string {
     .join(" ");
 }
 
-export async function generateMetadata() {
+export async function generateMetadata(): Promise<Metadata> {
   const posts = await getPosts();
-  const categories = await getCategories();
 
   if (!posts.length) {
     return {
@@ -66,6 +54,7 @@ export async function generateMetadata() {
   const firstPost = posts[0];
   const excerpt = firstPost.excerpt ? decodeHtmlEntities(firstPost.excerpt) : "";
   const description = excerpt.length > 0 ? excerpt.substring(0, 160) : "Sarıyer'den güncel haberler, etkinlikler ve yaşam rehberi";
+  const image = featuredImageUrl(firstPost);
 
   return {
     title: "Haberler",
@@ -75,10 +64,10 @@ export async function generateMetadata() {
       url: "/news",
       title: "Haberler",
       description,
-      images: [featuredImageUrl(firstPost) || "/images/sariyer/panorama.jpg"],
+      images: image ? [image] : [],
     },
     twitter: {
-      card: "summary_large_image",
+      card: image ? "summary_large_image" : "summary",
       title: "Haberler",
       description,
     },

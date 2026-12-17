@@ -18,11 +18,7 @@ async function searchPosts(term: string): Promise<Post[]> {
   if (!term) {
     return [];
   }
-  try {
-    return await fetchPosts({ per_page: 30, search: term });
-  } catch {
-    return [];
-  }
+  return fetchPosts({ per_page: 30, search: term });
 }
 
 export default async function SearchPage({ searchParams }: { searchParams: Promise<{ q?: string }> }) {

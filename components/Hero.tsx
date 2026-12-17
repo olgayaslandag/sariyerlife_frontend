@@ -3,18 +3,18 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { heroSlides as staticHeroSlides, HeroSlide } from "@/data/content";
+import type { HeroSlide } from "@/data/content";
 
 interface Props {
-  initialSlides?: HeroSlide[];
+  initialSlides: HeroSlide[];
 }
 
 function pad(n: number) {
   return n.toString().padStart(2, "0");
 }
 
-export default function Hero({ initialSlides }: Props = {}) {
-  const slides = initialSlides && initialSlides.length > 0 ? initialSlides : staticHeroSlides;
+export default function Hero({ initialSlides }: Props) {
+  const slides = initialSlides;
   const [displayedIndex, setDisplayedIndex] = useState(0);
   const [isAnimating, setIsAnimating] = useState(false);
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -59,6 +59,8 @@ export default function Hero({ initialSlides }: Props = {}) {
     transition: "transform 0.5s ease",
   };
 
+  if (slides.length === 0) return null;
+
   return (
     <section className="hero" aria-roledescription="carousel" aria-label="Öne çıkanlar">
       <div className="hero-slides-track" style={trackStyle}>
@@ -67,7 +69,9 @@ export default function Hero({ initialSlides }: Props = {}) {
             key={slide.id}
             className="hero-slide"
             style={{
-              backgroundImage: `linear-gradient(180deg, rgba(0,19,27,0.25), rgba(0,25,34,0.75)), url('${slide.image}')`,
+              backgroundImage: slide.image
+                ? `linear-gradient(180deg, rgba(0,19,27,0.25), rgba(0,25,34,0.75)), url('${slide.image}')`
+                : "linear-gradient(180deg, rgba(0,19,27,0.25), rgba(0,25,34,0.75))",
             }}
           >
             <div className="hero-slide-content">

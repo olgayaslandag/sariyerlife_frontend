@@ -4,15 +4,17 @@ import Image from "next/image";
 import Link from "next/link";
 import { MapPin, Phone } from "lucide-react";
 import SectionHead from "./SectionHead";
-import { pharmacyItems as staticPharmacyItems, Pharmacy } from "@/data/pharmacies";
+import type { Pharmacy } from "@/data/pharmacies";
 
 interface Props {
-  initialItems?: Pharmacy[];
+  initialItems: Pharmacy[];
 }
 
-export default function PharmacySection({ initialItems }: Props = {}) {
-  const items = initialItems && initialItems.length > 0 ? initialItems : staticPharmacyItems;
-  const usingStatic = !initialItems || initialItems.length === 0;
+export default function PharmacySection({ initialItems }: Props) {
+  const items = initialItems;
+
+  if (items.length === 0) return null;
+
   return (
     <section className="pharmacies animate-on-scroll" id="pharmacies">
       <div className="container">
@@ -20,7 +22,7 @@ export default function PharmacySection({ initialItems }: Props = {}) {
           title="Nöbetçi Eczaneler"
           subtitle="Sarıyer ve çevresindeki nöbetçi eczaneler (bilgi amacıdır)"
           linkLabel="Tüm Eczaneler"
-          linkHref={usingStatic ? "/news" : "#pharmacies"}
+          linkHref="#pharmacies"
         />
         <div className="pharmacy-grid row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-3 animate-stagger">
           {items.map((pharmacy) => (
@@ -51,13 +53,6 @@ export default function PharmacySection({ initialItems }: Props = {}) {
               </article>
             </div>
           ))}
-          {usingStatic && (
-            <div className="col-12">
-              <p style={{ fontSize: "0.8rem", color: "var(--muted)", textAlign: "center", padding: "1rem" }}>
-                Eczane bilgileri sadece bilgilendirme amacıyla sunulmaktadır. Gerçek ve güncel nöbetçi eczane bilgileri için ilgili resmi websiteye başvurulması önerilir.
-              </p>
-            </div>
-          )}
         </div>
       </div>
     </section>

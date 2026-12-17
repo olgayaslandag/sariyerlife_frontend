@@ -1,13 +1,16 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { exploreItems as staticExploreItems, ExploreItem } from "@/data/content";
+import type { ExploreItem } from "@/data/content";
 
 interface Props {
-  initialItems?: ExploreItem[];
+  initialItems: ExploreItem[];
 }
 
-export default function DiscoverSection({ initialItems }: Props = {}) {
-  const items = initialItems && initialItems.length > 0 ? initialItems : staticExploreItems;
+export default function DiscoverSection({ initialItems }: Props) {
+  const items = initialItems;
+
+  if (items.length === 0) return null;
+
   return (
     <section className="discover animate-on-scroll" id="discover">
       {/* Bootstrap grid: metin + kartlar */}
@@ -34,7 +37,9 @@ export default function DiscoverSection({ initialItems }: Props = {}) {
               href={item.href}
               className={`explore e${i + 1}`}
               style={{
-                backgroundImage: `linear-gradient(transparent, #000b), url('${item.image}')`,
+                backgroundImage: item.image
+                  ? `linear-gradient(transparent, #000b), url('${item.image}')`
+                  : "linear-gradient(transparent, #000b)",
               }}
             >
               {item.label}
